@@ -47,7 +47,8 @@ using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 using Robust.Shared.Replays;
 using Robust.Shared.Utility;
-using Content.Shared._DV.Chat; // DeltaV - chat enhancements
+using Content.Shared._DV.Chat;
+using Content.Shared._DV.NodeCrawl; // DeltaV - chat enhancements
 
 namespace Content.Server.Chat.Systems;
 
@@ -1028,6 +1029,7 @@ public sealed partial class ChatSystem : SharedChatSystem
         var ghostHearing = GetEntityQuery<GhostHearingComponent>();
         var xforms = GetEntityQuery<TransformComponent>();
         var blockListening = GetEntityQuery<BlockListeningComponent>(); // DeltaV - block listening
+        var nodeCrawler = GetEntityQuery<NodeCrawlerComponent>(); // Crescent14 - consent protection
 
         var transformSource = xforms.GetComponent(source);
         var sourceMapId = transformSource.MapID;
@@ -1057,16 +1059,26 @@ public sealed partial class ChatSystem : SharedChatSystem
             var isVisible = observer || (inRange && _examineSystem.InRangeUnOccluded(source, playerEntity, voiceGetRange));
             // Floofstation edit end
 
+            var isVentCrawler = nodeCrawler.HasComponent(playerEntity);
+            if(isVentCrawler)
+            {
+                TryComp<NodeCrawlerComponent>(playerEntity, out var nodeCrawlerComp);
+                if (nodeCrawlerComp?.Mover is not null)
+                {
+                    recipients.Add(player, new ICChatRecipientData(distance, true, Subtle: false, InLOS: isVisible));
+                    continue;
+                }
+            }
+
             // even if they are a ghost hearer, in some situations we still need the range
             if (distance < voiceGetRange && !observer)
             {
-                // Euphoria | Hide Subtle from Non-Admin Ghosts
                 recipients.Add(player, new ICChatRecipientData(distance, observer, Subtle: !isDead, InLOS: isVisible));
                 continue;
             }
 
-            if (observer)
-                recipients.Add(player, new ICChatRecipientData(-1, true, InLOS: isVisible));
+            if (observer) // Crescent14 | Not even admins should be hearing subtles. We have logs for that. Added Subtle: !isDead
+                recipients.Add(player, new ICChatRecipientData(-1, true, Subtle: !isDead, InLOS: isVisible));
         }
 
         RaiseLocalEvent(new ExpandICChatRecipientsEvent(source, voiceGetRange, recipients));
