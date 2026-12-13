@@ -112130,13 +112130,13 @@ entities:
     - type: Transform
       pos: 41.502335,4.4454155
       parent: 2
-- proto: PlushieChillHuman
-  entities:
-  - uid: 14780
-    components:
-    - type: Transform
-      pos: 83.25753,-31.432085
-      parent: 2
+#- proto: PlushieChillHuman
+#  entities:
+#  - uid: 14780
+#    components:
+#    - type: Transform
+#      pos: 83.25753,-31.432085
+#      parent: 2
 - proto: PlushieHypnoTempLO
   entities:
   - uid: 6558

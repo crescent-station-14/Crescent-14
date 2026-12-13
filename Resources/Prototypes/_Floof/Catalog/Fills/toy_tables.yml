@@ -5,9 +5,9 @@
     - !type:NestedSelector
       tableId: RandomGenericPlushieTable
       weight: 2
-    - !type:NestedSelector
-      tableId: RandomPersonalPlushieTable
-      weight: 0.3 # Personal plushies are rare to get from maints
+    #- !type:NestedSelector
+    #  tableId: RandomPersonalPlushieTable
+    #  weight: 0.3 # Personal plushies are rare to get from maints
     - !type:NestedSelector
       tableId: RandomToyTable
       weight: 1
@@ -18,8 +18,8 @@
     children:
     - !type:NestedSelector
       tableId: RandomGenericPlushieTable
-    - !type:NestedSelector
-      tableId: RandomPersonalPlushieTable
+   # - !type:NestedSelector
+   #   tableId: RandomPersonalPlushieTable
 
 - type: entityTable
   id: RandomGenericPlushieTable
@@ -118,88 +118,88 @@
       - id: PlushieAbductorAgent
       - id: PlushieNuke
 
-- type: entityTable
-  id: RandomPersonalPlushieTable
-  table: !type:GroupSelector
-    children:
-    - id: PlushieSapphicHarpyPlushie
-    - id: PlushieRatLogisticsOfficer
-    - id: PlushieBunnyChiefMedicalOfficer
-    - id: PlushieSlimeBartender
-    - id: PlushieGrumpyQuartermaster
-    - id: PlushieHardcoreDj
-    - id: PlushieHos
-    - id: PlushieSillyResomi
-    - id: PlushieAvianMysta
-    - id: PlushieBunnyStressRelief
-    - id: PlushieERTFox
-    - id: PlushieRescueFox
-    - id: PlushieArachneNobility
-    - id: PlushieEldritchCaptain
-    - id: PlushieLargeTailedFox
-    - id: PlushieTruePirateCaptain
-    - id: PlushieHawaiianShirtDoggo
-    - id: PlushieTiredCargoTechPlushie
-    - id: PlushieUnholyRed
-    - id: PlushieDetectiveKitty
-    - id: PlushieUrsineGal
-    - id: PlushieStealthyBird
-    - id: PlushieMedicalHarpy
-    - id: PlushieElectricIPC
-    - id: PlushieCuddlyIPC
-    - id: PlushieFluffyVulpkanin
-    - id: PlushieSecurityTank
-    - id: PlushieBrashKitsune
-    - id: PlushieHarmlessCaptain
-    - id: MadScientistPlushie
-    - id: NotASpiderPlushie
-    - id: NTUnathiPlushie
-    - id: HappyParamedicPlushie
-    - id: BraveCaptainPlushie
-    - id: BlueCorpsmanShadekinPlushie
-    - id: MedicalMothPlushie
-    - id: EngimothPlushie
-    - id: CheerfulQuadborgPlushie
-    - id: VampiricVulpkaninPlushie
-    - id: KindDetectivePlushie
-    - id: MusicianRaccoonPlushie
-    - id: SleepyHarpyPlushie
-    - id: GoblinPlushie
-    - id: MutantPlushie
-    - id: TwoTailedCommandPlushie
-    - id: PlushieDetectiveVulps
-    - id: PlushieJester
-    - id: PlushieSlips
-    - id: PlushieWizard
-    - id: PlushieDevil
-    - id: PlushieGrumpyCmoKitty
-    - id: PlushieExpieMobster
-    - id: PlushieMailTech
-    - id: PlushieFlick
-    - id: PlushieSatori
-    - id: RedlizardPlushie
-    - id: PlushieNonjudgmentalDemon
-    - id: PlushieItalian
-    - id: PlushieStationMom
-    - id: PlushieHgiRepresentative
-    - id: CJTajaranPlushie
-    - id: WhiteManPlushie
-    - id: AngryOfficerPlushie
-    - id: SleepyMGPlushie
-    - id: BubblyNursePlushie
-    - id: StoicPsionicPlushie
-    - id: MoodyChemistPlushie
-    - !type:GroupSelector # Hypnotemp
-      children:
-      - id: PlushieHypnoTempLO
-      - id: PlushieHypnoTempHoP
-      - id: PlushieHypnoTempCMO
-      - id: PlushieHypnoTempMysta
-        weight: 0.5
-      - id: PlushieHypnoTempHoS
-        weight: 0.5
-      - id: PlushieHypnoTempCap
-        weight: 0.30
+#- type: entityTable   #CS14
+#  id: RandomPersonalPlushieTable
+#  table: !type:GroupSelector
+#    children:
+#    - id: PlushieSapphicHarpyPlushie
+#    - id: PlushieRatLogisticsOfficer
+#    - id: PlushieBunnyChiefMedicalOfficer
+#    - id: PlushieSlimeBartender
+#    - id: PlushieGrumpyQuartermaster
+#    - id: PlushieHardcoreDj
+#    - id: PlushieHos
+#    - id: PlushieSillyResomi
+#    - id: PlushieAvianMysta
+#    - id: PlushieBunnyStressRelief
+#    - id: PlushieERTFox
+#    - id: PlushieRescueFox
+#    - id: PlushieArachneNobility
+#    - id: PlushieEldritchCaptain
+#    - id: PlushieLargeTailedFox
+#    - id: PlushieTruePirateCaptain
+#    - id: PlushieHawaiianShirtDoggo
+#    - id: PlushieTiredCargoTechPlushie
+#    - id: PlushieUnholyRed
+#    - id: PlushieDetectiveKitty
+#    - id: PlushieUrsineGal
+#    - id: PlushieStealthyBird
+#    - id: PlushieMedicalHarpy
+#    - id: PlushieElectricIPC
+#    - id: PlushieCuddlyIPC
+#    - id: PlushieFluffyVulpkanin
+#    - id: PlushieSecurityTank
+#    - id: PlushieBrashKitsune
+#    - id: PlushieHarmlessCaptain
+#    - id: MadScientistPlushie
+#    - id: NotASpiderPlushie
+#    - id: NTUnathiPlushie
+#    - id: HappyParamedicPlushie
+#    - id: BraveCaptainPlushie
+#    - id: BlueCorpsmanShadekinPlushie
+#    - id: MedicalMothPlushie
+#    - id: EngimothPlushie
+#    - id: CheerfulQuadborgPlushie
+#    - id: VampiricVulpkaninPlushie
+#    - id: KindDetectivePlushie
+#    - id: MusicianRaccoonPlushie
+#    - id: SleepyHarpyPlushie
+#    - id: GoblinPlushie
+#    - id: MutantPlushie
+#    - id: TwoTailedCommandPlushie
+#    - id: PlushieDetectiveVulps
+#    - id: PlushieJester
+#    - id: PlushieSlips
+#    - id: PlushieWizard
+#    - id: PlushieDevil
+#    - id: PlushieGrumpyCmoKitty
+#    - id: PlushieExpieMobster
+#    - id: PlushieMailTech
+#    - id: PlushieFlick
+#    - id: PlushieSatori
+#    - id: RedlizardPlushie
+#    - id: PlushieNonjudgmentalDemon
+#    - id: PlushieItalian
+#    - id: PlushieStationMom
+#    - id: PlushieHgiRepresentative
+#    - id: CJTajaranPlushie
+#    - id: WhiteManPlushie
+#    - id: AngryOfficerPlushie
+#    - id: SleepyMGPlushie
+#    - id: BubblyNursePlushie
+#    - id: StoicPsionicPlushie
+#    - id: MoodyChemistPlushie
+#    - !type:GroupSelector # Hypnotemp
+#      children:
+#      - id: PlushieHypnoTempLO
+#      - id: PlushieHypnoTempHoP
+#      - id: PlushieHypnoTempCMO
+#      - id: PlushieHypnoTempMysta
+#        weight: 0.5
+#      - id: PlushieHypnoTempHoS
+#        weight: 0.5
+#      - id: PlushieHypnoTempCap
+#        weight: 0.30
 
 - type: entityTable
   id: RandomToyTable
@@ -287,9 +287,9 @@
     - !type:NestedSelector
       tableId: RandomGenericPlushieTable
       weight: 2
-    - !type:NestedSelector
-      tableId: RandomPersonalPlushieTable
-      weight: 2
+   # - !type:NestedSelector
+   #   tableId: RandomPersonalPlushieTable
+   #   weight: 2
     - !type:NestedSelector
       tableId: RandomToyTable
       weight: 2

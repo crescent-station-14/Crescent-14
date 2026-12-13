@@ -178,10 +178,10 @@
   flavorType: Complex
   description: flavor-complex-mossbloodshot
 
-- type: flavor
-  id: nikkonectar
-  flavorType: Complex
-  description: flavor-complex-nikkonectar
+#- type: flavor #CS14 -- Removed as matter of taste
+#  id: nikkonectar
+#  flavorType: Complex
+#  description: flavor-complex-nikkonectar
 
 - type: flavor
   id: numberone
@@ -372,12 +372,12 @@
   id: vbbeer
   flavorType: Complex
   description: flavor-complex-vbbeer
-  
+
 - type: flavor
   id: millermargarita
   flavorType: Complex
   description: flavor-complex-millermargarita
-  
+
 - type: flavor
   id: harpysnowfall
   flavorType: Complex

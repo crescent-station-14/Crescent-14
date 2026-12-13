@@ -83,54 +83,54 @@
   - CrazyGlue
   - PlushieRatvar
   - PlushieNar
-  - PlushieCentCom
-  - PlushieFRouny
-  - PlushieFDrone
-  - PlushieFPraetorian
-  - PlushieFRavager
-  - PlushieChillHuman
-  - PlushieSapphicHarpyPlushie
-  - PlushieSlimeBartender
-  - PlushieGrumpyQuartermaster
-  - PlushieHardcoreDj
-  - PlushieHos
-  - PlushieRatLogisticsOfficer
-  - PlushieBunnyChiefMedicalOfficer
-  - PlushieSillyResomi
-  - PlushieAvianMysta
-  - PlushieBunnyStressRelief
-  - PlushieERTFox
-  - PlushieRescueFox
-  - PlushieArachneNobility
-  - PlushieEldritchCaptain
-  - PlushieLargeTailedFox
-  - PlushieTruePirateCaptain
-  - PlushieHawaiianShirtDoggo
-  - PlushieTiredCargoTechPlushie
-  - PlushieUnholyRed
-  - PlushieDetectiveKitty
-  - PlushieUrsineGal
-  - PlushieStealthyBird
-  - PlushieMedicalHarpy
-  - PlushieElectricIPC
-  - PlushieCuddlyIPC
-  - PlushieFluffyVulpkanin
-  - PlushieSecurityTank
-  - PlushieBrashKitsune
-  - PlushieDetectiveVulps
-  - PlushieHarmlessCaptain
-  - PlushieHypnoTempCap
-  - PlushieHypnoTempHoS
-  - PlushieHypnoTempHoP
-  - PlushieHypnoTempCE
-  - PlushieHypnoTempCMO
-  - PlushieHypnoTempLO
-  - PlushieHypnoTempMysta
+  #- PlushieCentCom #CS14
+  #- PlushieFRouny
+  #- PlushieFDrone
+  #- PlushieFPraetorian
+  #- PlushieFRavager
+  #- PlushieChillHuman  #CS14
+  #- PlushieSapphicHarpyPlushie
+  #- PlushieSlimeBartender
+  #- PlushieGrumpyQuartermaster
+  #- PlushieHardcoreDj
+  #- PlushieHos
+  #- PlushieRatLogisticsOfficer
+  #- PlushieBunnyChiefMedicalOfficer
+  #- PlushieSillyResomi
+  #- PlushieAvianMysta
+  #- PlushieBunnyStressRelief
+  #- PlushieERTFox
+  #- PlushieRescueFox
+  #- PlushieArachneNobility
+  #- PlushieEldritchCaptain
+  #- PlushieLargeTailedFox
+  #- PlushieTruePirateCaptain
+  #- PlushieHawaiianShirtDoggo
+  #- PlushieTiredCargoTechPlushie
+  #- PlushieUnholyRed
+  #- PlushieDetectiveKitty
+  #- PlushieUrsineGal
+  #- PlushieStealthyBird
+  #- PlushieMedicalHarpy
+  #- PlushieElectricIPC
+  #- PlushieCuddlyIPC
+  #- PlushieFluffyVulpkanin
+  #- PlushieSecurityTank
+  #- PlushieBrashKitsune
+  #- PlushieDetectiveVulps
+  #- PlushieHarmlessCaptain
+  #- PlushieHypnoTempCap
+  #- PlushieHypnoTempHoS
+  #- PlushieHypnoTempHoP
+  #- PlushieHypnoTempCE
+  #- PlushieHypnoTempCMO
+  #- PlushieHypnoTempLO
+  #- PlushieHypnoTempMysta  #CS14 ends
   - PlushieGhost
   - PlushieRGBee
   - PlushieRainbowCarp
-  - PlushieJester
-  - PlushieSlips
+  #- PlushieJester
+  #- PlushieSlips
   - PlushieAbductor
   - PlushieAbductorAgent
   - PlushieNuke
@@ -141,39 +141,39 @@
   - TeslaToy
   - ToySword
   - PlushieThrongler
-  - MadScientistPlushie
-  - NotASpiderPlushie
-  - NTUnathiPlushie
-  - HappyParamedicPlushie
-  - BraveCaptainPlushie
-  - BlueCorpsmanShadekinPlushie
-  - MedicalMothPlushie
-  - EngimothPlushie
-  - CheerfulQuadborgPlushie
-  - VampiricVulpkaninPlushie
-  - KindDetectivePlushie
-  - MusicianRaccoonPlushie
-  - SleepyHarpyPlushie
-  - GoblinPlushie
-  - MutantPlushie
-  - TwoTailedCommandPlushie
-  - PlushieWizard
-  - PlushieDevil
-  - PlushieGrumpyCmoKitty
-  - PlushieExpieMobster
-  - PlushieMailTech
-  - PlushieFlick
-  - PlushieSatori
-  - RedlizardPlushie
-  - PlushieNonjudgmentalDemon
-  - PlushieItalian
-  - PlushieStationMom
-  - PlushieHgiRepresentative
-  - CJTajaranPlushie
-  - WhiteManPlushie
-  - AngryOfficerPlushie
-  - SleepyMGPlushie
-  - BubblyNursePlushie
-  - MoodyChemistPlushie
-  - SuperSynthesizerInstrument
-  - StoicPsionicPlushie
+  #- MadScientistPlushie  #CS14
+  #- NotASpiderPlushie
+  #- NTUnathiPlushie
+  #- HappyParamedicPlushie
+  #- BraveCaptainPlushie
+  #- BlueCorpsmanShadekinPlushie
+  #- MedicalMothPlushie
+  #- EngimothPlushie
+  #- CheerfulQuadborgPlushie
+  #- VampiricVulpkaninPlushie
+  #- KindDetectivePlushie
+  #- MusicianRaccoonPlushie
+  #- SleepyHarpyPlushie
+  #- GoblinPlushie
+  #- MutantPlushie
+  #- TwoTailedCommandPlushie
+  #- PlushieWizard
+  #- PlushieDevil
+  #- PlushieGrumpyCmoKitty
+  #- PlushieExpieMobster
+  #- PlushieMailTech
+  #- PlushieFlick
+  #- PlushieSatori
+  #- RedlizardPlushie
+  #- PlushieNonjudgmentalDemon
+  #- PlushieItalian
+  #- PlushieStationMom
+  #- PlushieHgiRepresentative
+  #- CJTajaranPlushie
+  #- WhiteManPlushie
+  #- AngryOfficerPlushie
+  #- SleepyMGPlushie
+  #- BubblyNursePlushie
+  #- MoodyChemistPlushie
+  #- SuperSynthesizerInstrument
+  #- StoicPsionicPlushie  #CS14 ends

@@ -1,2142 +1,2143 @@
-- type: entity
-  parent: PlushieHuman
-  id: PlushieChillHuman
-  name: chill human plushie
-  description: It's just a chill lill dude.
-  components:
-  - type: Sprite
-    sprite: _Floof/Objects/Fun/floof_plush.rsi
-    state: chill
-
-- type: entity
-  parent: PlushieHuman
-  id: PlushieCentCom
-  name: Central Command plushie
-  description: Your own personal CentCom Pal!
-  components:
-  - type: Sprite
-    sprite: _Floof/Objects/Fun/floof_plush.rsi
-    state: pepper
-  - type: UseDelay
-    delay: 1.5
-  - type: EmitSoundOnUse
-    sound:
-      path: /Audio/Animals/mouse_squeak.ogg
-      params:
-        volume: 1
-  - type: EmitSoundOnActivate
-    sound:
-      path: /Audio/Animals/mouse_squeak.ogg
-      params:
-        volume: 1
-  - type: EmitSoundOnLand
-    sound: &landCentcom
-      path: /Audio/Animals/mouse_squeak.ogg
-  - type: EmitSoundOnCollide
-    sound: *landCentcom
-
-- type: entity
-  parent: PlushieHuman
-  id: PlushieSapphicHarpyPlushie
-  name: Sapphic harpy plushie
-  description: A Plushie of a harpy. A attached label reads 'Come to the orchard in Spring...'.
-  components:
-  - type: Sprite
-    sprite: _Floof/Objects/Fun/floof_plush.rsi
-    state: harpy
-  - type: UseDelay
-    delay: 3.0
-  - type: EmitSoundOnUse
-    sound:
-      path: /Audio/_DV/Voice/Harpy/chirp1.ogg
-      params:
-        volume: 1
-  - type: EmitSoundOnLand
-    sound: &landCaw
-      path: /Audio/_DV/Voice/Harpy/caw1.ogg
-  - type: EmitSoundOnCollide
-    sound: *landCaw
-  - type: EmitSoundOnActivate
-    sound:
-      path: /Audio/_DV/Voice/Harpy/chirp1.ogg
-      params:
-        volume: 1
-  - type: MeleeWeapon
-    soundHit:
-      path: /Audio/Nyanotrasen/Voice/Felinid/cat_scream1.ogg
-      params:
-        variation: 0.05
-        volume: 4
-
-- type: entity
-  parent: PlushieHuman
-  id: PlushieSlimeBartender
-  name: Slimetender plushie
-  description: A bartender plushie, this one is all slimey. It smells like oranges and cheap cologne.
-  components:
-  - type: Sprite
-    sprite: _Floof/Objects/Fun/floof_plush.rsi
-    state: slimebartender
-  - type: UseDelay
-    delay: 1.0
-  - type: EmitSoundOnUse
-    sound: &slimePop
-      path: /Audio/_Floof/Voice/Slime/s_pop.ogg
-      params:
-        volume: 2
-        variation: 0.05
-  - type: MeleeWeapon
-    soundHit: &slimeLaugh
-      path: /Audio/_Floof/Voice/Slime/slime_laugh_f1.ogg
-      params:
-        variation: 0.20
-        volume: 4
-  - type: EmitSoundOnLand
-    sound: *slimeLaugh
-  - type: EmitSoundOnActivate
-    sound: *slimePop
-  - type: EmitSoundOnCollide
-    sound: *slimeLaugh
-
-- type: entity
-  parent: PlushieHuman
-  id: PlushieGrumpyQuartermaster
-  name: Grumpy Quartermaster plushie
-  description: A plushie of a human cargonian, looks unimpressed. Smells like oak.
-  components:
-  - type: Sprite
-    sprite: _Floof/Objects/Fun/floof_plush.rsi
-    state: grumpyqm
-  - type: UseDelay
-    delay: 3.0
-  - type: EmitSoundOnUse
-    sound:
-      path: /Audio/Items/Lighters/zippo_open.ogg
-      params:
-        volume: 1
-  - type: EmitSoundOnLand
-    sound: &landQm
-      path: /Audio/Effects/kaching.ogg
-      params:
-        volume: 1
-  - type: EmitSoundOnCollide
-    sound: *landQm
-  - type: EmitSoundOnActivate
-    sound:
-      path: /Audio/Items/Lighters/zippo_open.ogg
-      params:
-        volume: 1
-  - type: MeleeWeapon
-    soundHit:
-      path: /Audio/Effects/kaching.ogg
-      params:
-        volume: 1
-
-- type: entity
-  parent: [BaseFleshlight, PlushieHuman]
-  id: PlushieHardcoreDj
-  name: Hardcore DJ plushie
-  description: You're not sure how, you're not sure why, but you're overwhelmed with the urge to deepfry this thing.
-  components:
-  - type: Sprite
-    sprite: _Floof/Objects/Fun/floof_plush.rsi
-    state: hardcoredj
-  - type: UseDelay
-    delay: 3.0
-  - type: EmitSoundOnUse
-    sound: &useDJ
-      path: /Audio/Nyanotrasen/Voice/Felinid/cat_purr1.ogg
-      params:
-        volume: 1
-  - type: EmitSoundOnLand
-    sound: &landDj
-      path: /Audio/Nyanotrasen/Voice/Felinid/cat_meow3.ogg
-  - type: EmitSoundOnCollide
-    sound: *landDj
-  - type: EmitSoundOnActivate
-    sound:
-      path: /Audio/Nyanotrasen/Voice/Felinid/cat_purr1.ogg
-      params:
-        volume: 1
-  - type: MeleeWeapon
-    soundHit:
-      path: /Audio/Nyanotrasen/Voice/Felinid/cat_meow3.ogg
-      params:
-        variation: 0.05
-        volume: 4
-  - type: Edible
-    edible: Drink
-    destroyOnEmpty: false
-    utensil: None
-    solution: fleshlight
-    useSound: *useDJ
-  - type: SolutionContainerManager
-    solutions:
-      fleshlight:
-        maxVol: 10
-  - type: SolutionTransfer
-    transferAmount: 5
-    maxTransferAmount: 10
-    minTransferAmount: 1
-    canChangeTransferAmount: true
-  - type: UserInterface
-    interfaces:
-      enum.TransferAmountUiKey.Key:
-        type: TransferAmountBoundUserInterface
-  - type: Spillable
-    solution: fleshlight
-  - type: DrawableSolution
-    solution: fleshlight
-  - type: RefillableSolution
-    solution: fleshlight
-  - type: DrainableSolution
-    solution: fleshlight
-  - type: ExaminableSolution
-    solution: fleshlight
-  - type: Tag
-    tags:
-    - Fleshlight
-
-- type: entity
-  parent: PlushieHuman
-  id: PlushieHos
-  name: Head of security plushie
-  description: The person under the suit no longer matters, this plushie represents the ideal head of security form.
-  components:
-  - type: Sprite
-    sprite: _Floof/Objects/Fun/floof_plush.rsi
-    state: moss
-  - type: UseDelay
-    delay: 2.0
-  - type: EmitSoundOnUse
-    sound:
-      path: /Audio/Items/drink.ogg
-      params:
-        volume: 1
-  - type: EmitSoundOnLand
-    sound: &landHos
-      path: /Audio/Effects/egloves.ogg
-  - type: EmitSoundOnCollide
-    sound: *landHos
-  - type: EmitSoundOnActivate
-    sound:
-      path: /Audio/Items/drink.ogg
-      params:
-        volume: 1
-  - type: MeleeWeapon
-    soundHit:
-      path: /Audio/Effects/egloves.ogg
-      params:
-        variation: 0.05
-        volume: 4
-
-- type: entity
-  parent: PlushieHuman
-  id: PlushieRatLogisticsOfficer
-  name: rat logistics officer
-  description: This plushie smells like milk, the tag reads "Product of Donk Co."
-  components:
-  - type: Sprite
-    sprite: _Floof/Objects/Fun/floof_plush.rsi
-    state: ratgirl
-  - type: UseDelay
-    delay: 3.0
-  - type: EmitSoundOnUse
-    sound:
-      path: /Audio/Items/Toys/mousesqueek.ogg
-      params:
-        volume: 2
-  - type: EmitSoundOnLand
-    sound: &landLo
-      path: /Audio/_Floof/Voice/Rodentia/Rat_Scream_01.ogg
-  - type: EmitSoundOnCollide
-    sound: *landLo
-  - type: EmitSoundOnActivate
-    sound:
-      path: /Audio/Items/Toys/mousesqueek.ogg
-      params:
-        volume: 2
-  - type: MeleeWeapon
-    soundHit:
-      path: /Audio/_Floof/Voice/Rodentia/Rat_Scream_01.ogg
-      params:
-        variation: 0.05
-        volume: 4
-
-- type: entity
-  parent: PlushieHuman
-  id: PlushieBunnyChiefMedicalOfficer
-  name: bunny chief medical officer
-  description: This plushie smells like carrots and has an aura of non-violence
-  components:
-  - type: Sprite
-    sprite: _Floof/Objects/Fun/floof_plush.rsi
-    state: CMObun
-  - type: UseDelay
-    delay: 3.0
-  - type: EmitSoundOnUse
-    sound:
-      path: /Audio/Items/Toys/mousesqueek.ogg
-      params:
-        volume: 2
-  - type: EmitSoundOnLand
-    sound: &landCmo
-      path: /Audio/_Floof/Voice/Rodentia/Rat_Scream_01.ogg
-  - type: EmitSoundOnCollide
-    sound: *landCmo
-  - type: EmitSoundOnActivate
-    sound:
-      path: /Audio/Items/Toys/mousesqueek.ogg
-      params:
-        volume: 2
-  - type: MeleeWeapon
-    soundHit:
-      path: /Audio/_Floof/Voice/Rodentia/Rat_Scream_01.ogg
-      params:
-        variation: 0.05
-        volume: 4
-
-- type: entity
-  parent: PlushieHuman
-  id: PlushieSillyResomi
-  name: Silly Resomi plushie
-  description: A squishy resomi plush that carries the faint scent of strawberries and vanilla.
-  components:
-  - type: Sprite
-    sprite: _Floof/Objects/Fun/floof_plush.rsi
-    state: sillyresomi
-  - type: UseDelay
-    delay: 3.0
-  - type: EmitSoundOnUse
-    sound: &avaliSpeak
-      path: /Audio/_Floof/Voice/Avali/avali_1.ogg
-      params:
-        volume: 1
-  - type: EmitSoundOnLand
-    sound: &landAvali
-      path: /Audio/_Floof/Voice/Avali/avali_scream.ogg
-  - type: EmitSoundOnCollide
-    sound: *landAvali
-  - type: EmitSoundOnActivate
-    sound:
-      path: /Audio/_RMC14/Voice/Avali/avali_laugh.ogg
-      params:
-        volume: 1
-  - type: MeleeWeapon
-    soundHit: *landAvali
-
-
-- type: entity
-  parent: PlushieHuman
-  id: PlushieAvianMysta
-  name: Avian mysta plushie
-  description: A fluffy bird plushie that feels like it's slightly radiating glimmer.. Maybe you're just imagining it.
-  components:
-  - type: Sprite
-    sprite: _Floof/Objects/Fun/floof_plush.rsi
-    state: crow
-  - type: UseDelay
-    delay: 1.0
-  - type: EmitSoundOnUse
-    sound:
-      path: /Audio/_DV/Voice/Harpy/caw1.ogg
-      params:
-        volume: 2
-  - type: EmitSoundOnLand
-    sound: &landVox
-      path: /Audio/Voice/Vox/shriek1.ogg
-  - type: EmitSoundOnCollide
-    sound: *landVox
-  - type: EmitSoundOnActivate
-    sound:
-      path: /Audio/_DV/Voice/Harpy/caw1.ogg
-      params:
-        volume: 2
-  - type: MeleeWeapon
-    soundHit:
-      path: /Audio/Voice/Vox/shriek1.ogg
-      params:
-        variation: 0.05
-        volume: 4
-
-- type: entity
-  parent: [PlushieHuman, BaseFleshlight]
-  id: PlushieBunnyStressRelief
-  name: Bunny stress relief plushie
-  description: This plushie smells sweet and feels super soft to the touch. Great for relieving stress in every way.
-  components:
-  - type: Sprite
-    sprite: _Floof/Objects/Fun/floof_plush.rsi
-    state: stressbunny
-  - type: UseDelay
-    delay: 1.0
-  - type: EmitSoundOnUse
-    sound:
-      path: /Audio/Items/Toys/mousesqueek.ogg
-      params:
-        volume: 2
-  - type: EmitSoundOnLand
-    sound: &landBunny
-      path: /Audio/Animals/mouse_squeak.ogg
-  - type: EmitSoundOnCollide
-    sound: *landBunny
-  - type: EmitSoundOnActivate
-    sound:
-      path: /Audio/Items/Toys/mousesqueek.ogg
-      params:
-        volume: 2
-  - type: MeleeWeapon
-    soundHit:
-      path: /Audio/Animals/mouse_squeak.ogg
-      params:
-        variation: 0.05
-        volume: 1.2
-  - type: Edible
-    edible: Drink
-    destroyOnEmpty: false
-    utensil: None
-    solution: fleshlight
-  - type: SolutionContainerManager
-    solutions:
-      fleshlight:
-        maxVol: 10
-  - type: SolutionTransfer
-    transferAmount: 5
-    maxTransferAmount: 10
-    minTransferAmount: 1
-    canChangeTransferAmount: true
-  - type: UserInterface
-    interfaces:
-      enum.TransferAmountUiKey.Key:
-        type: TransferAmountBoundUserInterface
-  - type: Spillable
-    solution: fleshlight
-  - type: DrawableSolution
-    solution: fleshlight
-  - type: RefillableSolution
-    solution: fleshlight
-  - type: DrainableSolution
-    solution: fleshlight
-  - type: ExaminableSolution
-    solution: fleshlight
-  - type: Tag
-    tags:
-    - Fleshlight
-
-- type: entity
-  parent: PlushieHuman
-  id: PlushieERTFox
-  name: ERT fox plushie
-  description: Smells faintly of coffee and sterile surgical tools. She looks tired...
-  components:
-  - type: Sprite
-    sprite: _Floof/Objects/Fun/floof_plush.rsi
-    state: ertfox
-  - type: UseDelay
-    delay: 3.0
-  - type: EmitSoundOnUse
-    sound:
-      path: /Audio/Items/hypospray.ogg
-      params:
-        volume: 2
-  - type: EmitSoundOnLand
-    sound: &yap
-      path: /Audio/_Floof/Voice/Vulpkanin/yap.ogg
-      params:
-        volume: -1
-        variation: 0.05
-  - type: EmitSoundOnCollide
-    sound: *yap
-  - type: EmitSoundOnActivate
-    sound:
-      path: /Audio/Items/hypospray.ogg
-      params:
-        volume: 2
-  - type: MeleeWeapon
-    soundHit: *yap
-
-- type: entity
-  parent: PlushieHuman
-  id: PlushieArachneNobility
-  name: Arachne Nobility Plushie
-  description: Soft as spider silk, this arachne plushie is here to be of assistance. Do not poke, submit to them poking you instead!
-  components:
-  - type: Sprite
-    sprite: _Floof/Objects/Fun/floof_plush.rsi
-    state: noblearachne
-  - type: UseDelay
-    delay: 3.0
-  - type: EmitSoundOnUse
-    sound:
-      path: /Audio/Voice/Human/womanlaugh.ogg
-      params:
-        volume: 2
-  - type: EmitSoundOnLand
-    sound: &landArachnid
-      path: /Audio/Voice/Arachnid/arachnid_laugh.ogg
-  - type: EmitSoundOnCollide
-    sound: *landArachnid
-  - type: EmitSoundOnActivate
-    sound:
-      path: /Audio/Voice/Human/womanlaugh.ogg
-      params:
-        volume: 2
-  - type: MeleeWeapon
-    soundHit:
-      path: /Audio/Voice/Arachnid/arachnid_laugh.ogg
-      params:
-        variation: 0.05
-        volume: 4
-
-- type: entity
-  parent: PlushieHuman
-  id: PlushieEldritchCaptain
-  name: Eldritch captain plushie
-  description: This odd plushie semi-seems to be watching you somehow, and its eyes glow in the dark... Wait, why can it do th-
-  components:
-  - type: Sprite
-    sprite: _Floof/Objects/Fun/floof_plush.rsi
-    state: eldrichcap
-  - type: UseDelay
-    delay: 3.0
-  - type: EmitSoundOnUse
-    sound: &shadekinMar
-      path: /Audio/_Floof/Voice/Shadowkin/mar.ogg
-      params:
-        volume: 2
-  - type: EmitSoundOnLand
-    sound: &slimeScreamM
-      path: /Audio/_Floof/Voice/Slime/slime_scream_m1.ogg
-  - type: EmitSoundOnActivate
-    sound: *shadekinMar
-  - type: MeleeWeapon
-    soundHit: *slimeScreamM
-  - type: EmitSoundOnCollide
-    sound: *slimeScreamM
-
-- type: entity
-  parent: PlushieHuman
-  id: PlushieLargeTailedFox
-  name: Large-tailed fox plushie
-  description: A perpetually warm plushie with a massive and fluffy tail. It's practically begging to be carried around. Comes with a miniature defibrillator! Manufactured by Donk Co. in cooperation with Interdyne Pharmaceuticals.
-  components:
-  - type: Sprite
-    sprite: _Floof/Objects/Fun/floof_plush.rsi
-    state: largetail
-  - type: UseDelay
-    delay: 3.0
-  - type: EmitSoundOnUse
-    sound:
-      path: /Audio/Animals/fox_squeak.ogg
-      params:
-        volume: 2
-  - type: EmitSoundOnLand
-    sound: &landTailedFox
-      path: /Audio/Effects/sparks4.ogg
-  - type: EmitSoundOnCollide
-    sound: *landTailedFox
-  - type: EmitSoundOnActivate
-    sound:
-      path: /Audio/Animals/fox_squeak.ogg
-      params:
-        volume: 2
-  - type: MeleeWeapon
-    soundHit:
-      path: /Audio/Effects/sparks4.ogg
-      params:
-        variation: 0.05
-        volume: 4
-
-- type: entity
-  parent: PlushieHuman
-  id: PlushieTruePirateCaptain
-  name: True Pirate Captain Plushie
-  description: I'm the Captain now... This plushie seems to be covered with rust.
-  components:
-  - type: Sprite
-    sprite: _Floof/Objects/Fun/floof_plush.rsi
-    state: rust
-  - type: UseDelay
-    delay: 300.0
-  - type: EmitSoundOnUse
-    sound:
-      path: /Audio/Effects/explosionfar.ogg
-      params:
-        volume: 2
-  - type: EmitSoundOnLand
-    sound: &landTrueCap
-      path: /Audio/Effects/picaxe2.ogg
-  - type: EmitSoundOnCollide
-    sound: *landTrueCap
-  - type: EmitSoundOnActivate
-    sound:
-      path: /Audio/Effects/explosionfar.ogg
-      params:
-        volume: 2
-  - type: MeleeWeapon
-    soundHit:
-      path: /Audio/Effects/picaxe2.ogg
-      params:
-        variation: 0.05
-        volume: 4
-
-- type: entity
-  parent: PlushieHuman
-  id: PlushieHawaiianShirtDoggo
-  name: Hawaiian shirt doggo plushie
-  description: A plushie of a vulp wearing a red hawaiian shirt and a toothy grin. Smells like oranges.
-  components:
-  - type: Sprite
-    sprite: _Floof/Objects/Fun/floof_plush.rsi
-    state: hawaiidoggo
-  - type: UseDelay
-    delay: 3.0
-  - type: EmitSoundOnActivate
-    sound: &toySqueak
-      path: /Audio/Items/Toys/toysqueak1.ogg
-      params:
-        volume: 2
-  - type: EmitSoundOnUse
-    sound: *toySqueak
-  - type: EmitSoundOnLand
-    sound: &vulpScream
-      path: /Audio/_Floof/Voice/Vulpkanin/vulpscream2.ogg
-  - type: MeleeWeapon
-    soundHit: *vulpScream
-  - type: EmitSoundOnCollide
-    sound: *vulpScream
-
-- type: entity
-  parent: PlushieHuman
-  id: PlushieTiredCargoTechPlushie
-  name: Tired cargo tech plushie
-  description: Smells like welding fuel. A tag on the side says it’s made from recycled materials. Manufactured by AR.
-  components:
-  - type: Sprite
-    sprite: _Floof/Objects/Fun/floof_plush.rsi
-    state: tiredcargo
-  - type: UseDelay
-    delay: 3.0
-  - type: EmitSoundOnActivate
-    sound:
-      path: /Audio/Voice/Arachnid/arachnid_chitter.ogg
-      params:
-        volume: 2
-  - type: EmitSoundOnUse
-    sound:
-      path: /Audio/Voice/Arachnid/arachnid_chitter.ogg
-      params:
-        volume: 2
-  - type: EmitSoundOnLand
-    sound: &landTired
-      path: /Audio/Voice/Arachnid/arachnid_scream.ogg
-  - type: EmitSoundOnCollide
-    sound: *landTired
-  - type: MeleeWeapon
-    soundHit:
-      path: /Audio/Voice/Arachnid/arachnid_scream.ogg
-      params:
-        variation: 0.05
-        volume: 4
-
-- type: entity
-  parent: PlushieHuman
-  id: PlushieUnholyRed
-  name: Unholy red plushie
-  description: Good grief, it's the red.
-  components:
-  - type: Sprite
-    sprite: _Floof/Objects/Fun/floof_plush.rsi
-    state: unholyred
-  - type: UseDelay
-    delay: 3.0
-  - type: EmitSoundOnActivate
-    sound: &metalBreak
-      path: /Audio/Effects/metal_break3.ogg
-      params:
-        volume: 2
-  - type: EmitSoundOnUse
-    sound: *metalBreak
-  - type: EmitSoundOnLand
-    sound: &slimeSquish
-      path: /Audio/Voice/Slime/slime_squish.ogg
-      params:
-        volume: 1
-  - type: MeleeWeapon
-    soundHit: *slimeSquish
-  - type: EmitSoundOnCollide
-    sound: *slimeSquish
-
-- type: entity
-  parent: PlushieHuman
-  id: PlushieDetectiveKitty
-  name: Detective kitty plushie
-  description: A cute and rather generic-looking kitty with a little fedora and a rather rough-looking detective's trench coat! It smells faintly of bluespace...
-  components:
-  - type: Sprite
-    sprite: _Floof/Objects/Fun/floof_plush.rsi
-    state: detective
-  - type: UseDelay
-    delay: 3.0
-  - type: EmitSoundOnActivate
-    sound:
-      path: /Audio/Nyanotrasen/Voice/Felinid/cat_meow1.ogg
-      params:
-        volume: 2
-  - type: EmitSoundOnUse
-    sound:
-      path: /Audio/Nyanotrasen/Voice/Felinid/cat_meow1.ogg
-      params:
-        volume: 2
-  - type: EmitSoundOnLand
-    sound: &landCat
-      path: /Audio/Nyanotrasen/Voice/Felinid/cat_scream2.ogg
-  - type: EmitSoundOnCollide
-    sound: *landCat
-  - type: MeleeWeapon
-    soundHit:
-      path: /Audio/Nyanotrasen/Voice/Felinid/cat_scream2.ogg
-      params:
-        variation: 0.05
-        volume: 4
-
-- type: entity
-  parent: PlushieHuman
-  id: PlushieUrsineGal
-  name: Ursine gal plushie
-  description: It's surprisingly soft and squeezable. Smells of xenos.
-  components:
-  - type: Sprite
-    sprite: _Floof/Objects/Fun/floof_plush.rsi
-    state: ursinegal
-  - type: UseDelay
-    delay: 3.0
-  - type: EmitSoundOnActivate
-    sound:
-      path: /Audio/Animals/bear.ogg
-      params:
-        volume: 2
-  - type: EmitSoundOnUse
-    sound:
-      path: /Audio/Animals/bear.ogg
-      params:
-        volume: 2
-  - type: EmitSoundOnLand
-    sound: &landUrsine
-      path: /Audio/Weapons/Xeno/alien_claw_flesh3.ogg
-  - type: EmitSoundOnCollide
-    sound: *landUrsine
-  - type: MeleeWeapon
-    soundHit:
-      path: /Audio/Weapons/Xeno/alien_claw_flesh3.ogg
-      params:
-        variation: 0.05
-        volume: 4
-
-- type: entity
-  parent: PlushieHuman
-  id: PlushieStealthyBird
-  name: Stealthy bird plushie
-  description: Stelf! #misspelled on purpouse
-  components:
-  - type: Sprite
-    sprite: _Floof/Objects/Fun/floof_plush.rsi
-    state: harpy2
-  - type: UseDelay
-    delay: 3.0
-  - type: EmitSoundOnActivate
-    sound:
-      path: /Audio/_Floof/Voice/Harpy/harpy_coo3.ogg
-      params:
-        volume: 2
-  - type: EmitSoundOnUse
-    sound:
-      path: /Audio/_Floof/Voice/Harpy/harpy_coo3.ogg
-      params:
-        volume: 2
-  - type: EmitSoundOnLand
-    sound: &landStealthy
-      path: /Audio/_DV/Voice/Harpy/caw1.ogg
-  - type: EmitSoundOnCollide
-    sound: *landStealthy
-  - type: MeleeWeapon
-    soundHit:
-      path: /Audio/_DV/Voice/Harpy/caw1.ogg
-      params:
-        variation: 0.05
-        volume: 4
-
-- type: entity
-  parent: PlushieHuman
-  id: PlushieMedicalHarpy
-  name: Medical harpy plushie
-  description: This plushie gives you the sense that it just wants to be helpful.
-  components:
-  - type: Sprite
-    sprite: _Floof/Objects/Fun/floof_plush.rsi
-    state: harpy3
-  - type: UseDelay
-    delay: 6.0
-  - type: EmitSoundOnActivate
-    sound:
-      path: /Audio/_DV/Medical/CrewMonitoring/crew_alert.ogg
-      params:
-        volume: 2
-  - type: EmitSoundOnUse
-    sound:
-      path: /Audio/_DV/Medical/CrewMonitoring/crew_alert.ogg
-      params:
-        volume: 2
-  - type: EmitSoundOnLand
-    sound: &landMedical
-      path: /Audio/_DV/Voice/Harpy/caw1.ogg
-  - type: EmitSoundOnCollide
-    sound: *landMedical
-  - type: MeleeWeapon
-    soundHit:
-      path: /Audio/_DV/Voice/Harpy/caw1.ogg
-      params:
-        variation: 0.05
-        volume: 4
-
-- type: entity
-  parent: PlushieHuman
-  id: PlushieElectricIPC
-  name: Electric IPC plushie
-  description: A strangely comfortable plushie. It smells rather sweet, though you swear there’s a faint electrical buzz in your fingers when you hold it.
-  components:
-  - type: Sprite
-    sprite: _Floof/Objects/Fun/floof_plush.rsi
-    state: electric
-  - type: UseDelay
-    delay: 3.0
-  - type: EmitSoundOnActivate
-    sound:
-      path: /Audio/Effects/Cargo/ping.ogg
-      params:
-        volume: 2
-  - type: EmitSoundOnUse
-    sound:
-      path: /Audio/Effects/Cargo/ping.ogg
-      params:
-        volume: 2
-  - type: EmitSoundOnLand
-    sound: &landCuddly
-      path: /Audio/Effects/sparks2.ogg
-  - type: EmitSoundOnCollide
-    sound: *landCuddly
-  - type: MeleeWeapon
-    soundHit:
-      path: /Audio/Effects/sparks2.ogg
-      params:
-        variation: 0.05
-        volume: 4
-
-- type: entity
-  parent: PlushieHuman
-  id: PlushieCuddlyIPC
-  name: Cuddly IPC plushie
-  description: This plump, pink IPC plushie is extra-huggable, to the point of being a little bulky! It has the left half of a matching tag.
-  components:
-  - type: Sprite
-    sprite: _Floof/Objects/Fun/floof_plush.rsi
-    state: cuddlyipc
-  - type: UseDelay
-    delay: 3.0
-  - type: EmitSoundOnActivate
-    sound:
-      path: /Audio/Voice/Talk/pai_exclaim.ogg
-      params:
-        volume: 2
-  - type: EmitSoundOnUse
-    sound:
-      path: /Audio/Voice/Talk/pai_exclaim.ogg
-      params:
-        volume: 2
-  - type: EmitSoundOnLand
-    sound: &landCuddly2
-      path: /Audio/Voice/Talk/pai_ask.ogg
-  - type: EmitSoundOnCollide
-    sound: *landCuddly2
-  - type: MeleeWeapon
-    soundHit:
-      path: /Audio/Voice/Talk/pai_ask.ogg
-      params:
-        variation: 0.05
-        volume: 4
-
-- type: entity
-  parent: PlushieHuman
-  id: PlushieFluffyVulpkanin
-  name: Fluffy vulpkanin plushie
-  description: This snow-white vulpkanin plushie is so soft and cuddly that you could squeeze it all day long! It has the right half of a matching tag.
-  components:
-  - type: Sprite
-    sprite: _Floof/Objects/Fun/floof_plush.rsi
-    state: fluffyvulp
-  - type: UseDelay
-    delay: 3.0
-  - type: EmitSoundOnActivate
-    sound:
-      path: /Audio/_Floof/Voice/Reptilian/yip.ogg
-      params:
-        volume: 2
-  - type: EmitSoundOnUse
-    sound:
-      path: /Audio/_Floof/Voice/Reptilian/yip.ogg
-      params:
-        volume: 2
-  - type: EmitSoundOnLand
-    sound: *yap
-  - type: EmitSoundOnCollide
-    sound: *yap
-  - type: MeleeWeapon
-    soundHit: *yap
-
-- type: entity
-  parent: PlushieHuman
-  id: PlushieSecurityTank
-  name: Security tank Plushie
-  description: It weighs a ton and smells like gunpowder.
-  components:
-  - type: Sprite
-    sprite: _Floof/Objects/Fun/floof_plush.rsi
-    state: tank
-  - type: UseDelay
-    delay: 3.0
-  - type: EmitSoundOnActivate
-    sound:
-      path: /Audio/Effects/metal_break1.ogg
-      params:
-        variation: 0.2
-        volume: 2
-  - type: EmitSoundOnUse
-    sound:
-      path: /Audio/Effects/metal_break1.ogg
-      params:
-        variation: 0.2
-        volume: 2
-  - type: EmitSoundOnLand
-    sound: &landTank
-      path: /Audio/Effects/metal_thud2.ogg
-  - type: EmitSoundOnCollide
-    sound: *landTank
-  - type: MeleeWeapon
-    soundHit:
-      path: /Audio/Effects/metal_thud2.ogg
-      params:
-        variation: 0.05
-        volume: 4
-  - type: MultiHandedItem
-  - type: Edible
-    edible: Drink
-    destroyOnEmpty: false
-    utensil: None
-    solution: fleshlight
-  - type: SolutionContainerManager
-    solutions:
-      fleshlight:
-        maxVol: 10
-  - type: SolutionTransfer
-    transferAmount: 5
-    maxTransferAmount: 10
-    minTransferAmount: 1
-    canChangeTransferAmount: true
-  - type: UserInterface
-    interfaces:
-      enum.TransferAmountUiKey.Key:
-        type: TransferAmountBoundUserInterface
-  - type: Spillable
-    solution: fleshlight
-  - type: DrawableSolution
-    solution: fleshlight
-  - type: RefillableSolution
-    solution: fleshlight
-  - type: DrainableSolution
-    solution: fleshlight
-  - type: ExaminableSolution
-    solution: fleshlight
-  - type: Tag
-    tags:
-    - Fleshlight
-
-- type: entity
-  parent: PlushieHuman
-  id: PlushieHarmlessCaptain
-  name: Harmless captain plushie
-  description: Premium nukie bait - smells like sweetpeas in bloom.
-  components:
-  - type: Sprite
-    sprite: _Floof/Objects/Fun/floof_plush.rsi
-    state: harmless
-  - type: UseDelay
-    delay: 2.0
-  - type: EmitSoundOnLand
-    sound: &landHarmless
-      path: /Audio/Machines/scan_finish.ogg
-  - type: EmitSoundOnCollide
-    sound: *landHarmless
-  - type: MeleeWeapon
-    soundHit:
-      path: /Audio/Animals/fox8.ogg
-      params:
-        variation: 0.05
-        volume: 4
-  - type: EmitSoundOnActivate
-    sound: &diskDrop
-      path: /Audio/_EE/Items/Handling/disk_drop.ogg
-      params:
-        volume: 2
-  - type: EmitSoundOnUse
-    sound: *diskDrop
-
-- type: entity
-  parent: BasePlushie
-  id: MadScientistPlushie
-  name: Mad Scientist Plushie
-  description: Smells of oil and harsh chemicals.
-  components:
-  - type: Sprite
-    sprite: _Floof/Objects/Fun/floof_plush.rsi
-    state: madscientist
-  - type: UseDelay
-    delay: 3.0
-  - type: EmitSoundOnActivate
-    sound:
-      path: /Audio/Machines/scan_finish.ogg
-      params:
-        volume: 2
-  - type: EmitSoundOnUse
-    sound:
-      path: /Audio/Machines/scan_finish.ogg
-      params:
-        volume: 2
-  - type: EmitSoundOnLand
-    sound: &landScientist
-      path: /Audio/Machines/scan_finish.ogg
-  - type: EmitSoundOnCollide
-    sound: *landScientist
-  - type: MeleeWeapon
-    soundHit:
-      path: /Audio/Machines/scan_finish.ogg
-      params:
-        variation: 0.05
-        volume: 4
-
-- type: entity
-  parent: PlushieHuman
-  id: PlushieBrashKitsune
-  name: Brash kitsune plushie
-  description: A soft plushie of a pink-haired kitsune. Even looking at it fills you with mischief and the urge to say snarky comments. Smells faintly of cigarette smoke, but it is flooded out by the aroma of lavender.
-  components:
-  - type: Sprite
-    sprite: _Floof/Objects/Fun/floof_plush.rsi
-    state: brash
-  - type: UseDelay
-    delay: 2.0
-  - type: EmitSoundOnActivate
-    sound: &reptYip
-      path: /Audio/_Floof/Voice/Reptilian/yip.ogg
-      params:
-        volume: 2
-  - type: EmitSoundOnUse
-    sound: *reptYip
-  - type: EmitSoundOnLand
-    sound: &foxScream
-      path: /Audio/_DV/Voice/Kitsune/fox_scream1.ogg
-      params:
-        variation: 0.05
-  - type: EmitSoundOnCollide
-    sound: *foxScream
-  - type: MeleeWeapon
-    soundHit: *foxScream
-
-- type: entity
-  parent: BasePlushie
-  id: SleepyHarpyPlushie
-  name: Sleepy Harpy Plushie
-  description: It conveys a sense of innate sleepiness. Its soundbox emits a faint snore.
-  components:
-  - type: Sprite
-    sprite: _Floof/Objects/Fun/floof_plush.rsi
-    state: sleepyharpy
-  - type: UseDelay
-    delay: 3.0
-  - type: EmitSoundOnActivate
-    sound:
-      collection: HarpyBeeps
-      params:
-        volume: 2
-  - type: EmitSoundOnUse
-    sound:
-      collection: HarpyBeeps
-      params:
-        volume: 2
-  - type: EmitSoundOnLand
-    sound: &caw
-      path: /Audio/_DV/Voice/Harpy/caw1.ogg
-      params:
-        variation: 0.05
-  - type: EmitSoundOnCollide
-    sound: *caw
-  - type: MeleeWeapon
-    soundHit: *caw
-
-- type: entity
-  parent: BasePlushie
-  id: NotASpiderPlushie
-  name: Not A Spider Plushie
-  description: Everything but the flower crown is removable.
-  components:
-  - type: Sprite
-    sprite: _Floof/Objects/Fun/floof_plush.rsi
-    state: notaspider
-  - type: UseDelay
-    delay: 3.0
-  - type: EmitSoundOnActivate
-    sound: &hiss
-      path: /Audio/Animals/snake_hiss.ogg
-      params:
-        variation: 0.05
-  - type: EmitSoundOnUse
-    sound: *hiss
-  - type: EmitSoundOnLand
-    sound: *hiss
-  - type: MeleeWeapon
-    soundHit: *hiss
-
-- type: entity
-  parent: BasePlushie
-  id: NTUnathiPlushie
-  name: NT Unathi Plushie
-  description: Comes with real paperwork!
-  components:
-  - type: Sprite
-    sprite: _Floof/Objects/Fun/floof_plush.rsi
-    state: ntunathi
-  - type: UseDelay
-    delay: 3.0
-
-- type: entity
-  parent: BasePlushie
-  id: HappyParamedicPlushie
-  name: Happy Paramedic Plushie
-  description: There's a tag on the back that reads, 'I love women'.
-  components:
-  - type: Sprite
-    sprite: _Floof/Objects/Fun/floof_plush.rsi
-    state: happyparamedic
-  - type: UseDelay
-    delay: 3.0
-  - type: EmitSoundOnActivate
-    sound: &vulpTalk
-      path: /Audio/_DV/Voice/Talk/vulp.ogg
-      params:
-        variation: 0.05
-  - type: EmitSoundOnUse
-    sound: *vulpTalk
-  - type: EmitSoundOnLand
-    sound: *vulpTalk
-  - type: MeleeWeapon
-    soundHit: *vulpTalk
-
-- type: entity
-  parent: BasePlushie
-  id: BraveCaptainPlushie
-  name: Brave Captain Plushie
-  description: It's definitely not cowardly.
-  components:
-  - type: Sprite
-    sprite: _Floof/Objects/Fun/floof_plush.rsi
-    state: bravecaptain
-  - type: UseDelay
-    delay: 3.0
-  - type: EmitSoundOnActivate
-    sound:
-      path: /Audio/Voice/Talk/speak_2.ogg
-      params:
-        volume: 2
-  - type: EmitSoundOnUse
-    sound:
-      path: /Audio/Voice/Human/cry_female_1.ogg
-      params:
-        volume: 2
-  - type: EmitSoundOnLand
-    sound: &scream1
-      path: /Audio/Voice/Human/femalescream_1.ogg
-  - type: EmitSoundOnCollide
-    sound: *scream1
-  - type: MeleeWeapon
-    soundHit:
-      path: /Audio/Voice/Human/femalescream_3.ogg
-      params:
-        variation: 0.05
-        volume: 4
-
-- type: entity
-  parent: BasePlushie
-  id: BlueCorpsmanShadekinPlushie #The temptation to make a dire dire docks refference is melting me btw
-  name: Blue Corpsman Shadekin Plushie
-  description: It depicts a sweet-hearted Shadekin in a corpsman's uniform. It's very fluffy.
-  components:
-  - type: Sprite
-    sprite: _Floof/Objects/Fun/floof_plush.rsi
-    state: bluecorpsmanshadekin
-  - type: UseDelay
-    delay: 3.0
-
-- type: entity
-  parent: BasePlushie
-  id: MedicalMothPlushie
-  name: Medical Moth Plushie
-  description: Smells like maple syrup.
-  components:
-  - type: Sprite
-    sprite: _Floof/Objects/Fun/floof_plush.rsi
-    state: medicalmoth
-  - type: UseDelay
-    delay: 3.0
-  - type: EmitSoundOnActivate
-    sound: &mothScream
-      path: /Audio/Voice/Moth/moth_scream.ogg
-      params:
-        volume: -2
-        variation: 0.05
-  - type: EmitSoundOnUse
-    sound: *mothScream
-  - type: EmitSoundOnLand
-    sound: *mothScream
-  - type: EmitSoundOnCollide
-    sound: *mothScream
-  - type: MeleeWeapon
-    soundHit: *mothScream
-
-- type: entity
-  parent: PlushieMoth
-  id: EngimothPlushie
-  name: engimoth plushie
-  description: It's blueberry scented! It also has a tag underneath a wing... "Do not bring this moth into visual contact with the supermatter!"
-  components:
-  - type: Sprite
-    sprite: _Floof/Objects/Fun/engimoth.rsi
-    state: icon
-  - type: Clothing
-    quickEquip: false
-    sprite: _Floof/Objects/Fun/engimoth.rsi
-    slots:
-    - HEAD
-
-- type: entity
-  parent: BasePlushie
-  id: CheerfulQuadborgPlushie
-  name: Cheerful Quadborg Plushie
-  description: Bedside manner not included.
-  components:
-  - type: Sprite
-    sprite: _Floof/Objects/Fun/floof_plush.rsi
-    state: cheerfulquadborg
-  - type: UseDelay
-    delay: 3.0
-  - type: EmitSoundOnActivate
-    sound: &ipcWhirr
-      path: /Audio/_EE/Voice/IPC/whirr3.ogg
-      params:
-        volume: -4
-        variation: 0.05
-  - type: EmitSoundOnUse
-    sound: *ipcWhirr
-  - type: EmitSoundOnLand
-    sound: *ipcWhirr
-  - type: MeleeWeapon
-    soundHit: *ipcWhirr
-
-- type: entity
-  parent: BasePlushie
-  id: VampiricVulpkaninPlushie
-  name: Vampiric Vulpkanin Plushie
-  description: It looks so classy in its little suit.
-  components:
-  - type: Sprite
-    sprite: _Floof/Objects/Fun/floof_plush.rsi
-    state: vampiricvulpkanin
-  - type: UseDelay
-    delay: 3.0
-  - type: EmitSoundOnActivate
-    sound: &vulpBark
-      collection: VulpkaninBarks
-      params:
-        variation: 0.05
-        volume: -5
-  - type: EmitSoundOnUse
-    sound: *vulpBark
-  - type: EmitSoundOnLand
-    sound: *vulpBark
-  - type: MeleeWeapon
-    soundHit: *vulpBark
-
-- type: entity
-  parent: BasePlushie
-  id: KindDetectivePlushie
-  name: Kind Detective Plushie
-  description: It can't stop tipping its hat, and it is holding a pink bat!
-  components:
-  - type: Sprite
-    sprite: _Floof/Objects/Fun/floof_plush.rsi
-    state: kinddetective
-  - type: UseDelay
-    delay: 3.0
-  - type: EmitSoundOnActivate
-    sound: &bottleOpen
-      path: /Audio/Items/bottle_open1.ogg
-      params:
-        variation: 0.05
-        volume: -5
-  - type: EmitSoundOnUse
-    sound: *bottleOpen
-  - type: EmitSoundOnLand
-    sound: &glassBreak
-      path: /Audio/Effects/glass_break1.ogg
-      params:
-        volume: -10
-  - type: EmitSoundOnCollide
-    sound: *glassBreak
-  - type: MeleeWeapon
-    soundHit: *bottleOpen
-
-- type: entity
-  parent: BasePlushie
-  id: MusicianRaccoonPlushie
-  name: Musician Raccoon Plushie
-  description: Smells like berries and vodka.
-  components:
-  - type: Sprite
-    sprite: _Floof/Objects/Fun/floof_plush.rsi
-    state: musicianraccoon
-  - type: UseDelay
-    delay: 3.0
-  - type: EmitSoundOnActivate
-    sound: &racoonChatter
-      path: /Audio/Animals/raccoon_chatter.ogg
-      params:
-        variation: 0.05
-  - type: EmitSoundOnUse
-    sound: *racoonChatter
-  - type: EmitSoundOnLand
-    sound: *racoonChatter
-  - type: EmitSoundOnCollide
-    sound: *racoonChatter
-  - type: MeleeWeapon
-    soundHit: *racoonChatter
-
-- type: entity
-  parent: BasePlushie
-  id: GoblinPlushie
-  name: Goblin Plushie
-  description: Undoubtedly the scariest goblin around!
-  components:
-  - type: Sprite
-    sprite: _Floof/Objects/Fun/floof_plush.rsi
-    state: goblin
-  - type: UseDelay
-    delay: 3.0
-  - type: EmitSoundOnActivate
-    sound: *toySqueak
-  - type: EmitSoundOnUse
-    sound: *toySqueak
-  - type: EmitSoundOnLand
-    sound: *toySqueak
-  - type: EmitSoundOnCollide
-    sound: *toySqueak
-  - type: MeleeWeapon
-    soundHit: *toySqueak
-
-- type: entity
-  parent: BasePlushie
-  id: MutantPlushie
-  name: Mutant Plushie
-  description: It's fluffy and soft, but there's a bit of sand on it.
-  components:
-  - type: Sprite
-    sprite: _Floof/Objects/Fun/floof_plush.rsi
-    state: mutant
-  - type: UseDelay
-    delay: 3.0
-  - type: EmitSoundOnActivate
-    sound: *toySqueak
-  - type: EmitSoundOnUse
-    sound: *toySqueak
-  - type: EmitSoundOnLand
-    sound: *toySqueak
-  - type: EmitSoundOnCollide
-    sound: *toySqueak
-  - type: MeleeWeapon
-    soundHit: *toySqueak
-
-- type: entity
-  parent: BasePlushie
-  id: TwoTailedCommandPlushie
-  name: Two-Tailed Command Plushie
-  description: Fluffy and soft, you are getting this plushie, whether you like it or not!
-  components:
-  - type: Sprite
-    sprite: _Floof/Objects/Fun/floof_plush.rsi
-    state: twotailedcommand
-  - type: UseDelay
-    delay: 3.0
-  - type: EmitSoundOnActivate
-    sound: *toySqueak
-  - type: EmitSoundOnUse
-    sound: *toySqueak
-  - type: EmitSoundOnLand
-    sound: *toySqueak
-  - type: EmitSoundOnCollide
-    sound: *toySqueak
-  - type: MeleeWeapon
-    soundHit: *toySqueak
-
-- type: entity
-  parent: BasePlushie
-  id: PlushieDetectiveVulps
-  name: Detective Vulps Plushie
-  description: "FDP: Funny Drunk Puppy"
-  components:
-  - type: Sprite
-    sprite: _Floof/Objects/Fun/floof_plush.rsi
-    state: detectivevulps
-  - type: EmitSoundOnUse
-    sound: *yap
-  - type: EmitSoundOnTrigger
-    sound: *yap
-  - type: EmitSoundOnActivate
-    sound: *yap
-  - type: MeleeWeapon
-    soundHit:
-      path: /Audio/Animals/fox_squeak.ogg
-  - type: EmitSoundOnLand
-    sound:
-      path: /Audio/_Floof/Voice/Vulpkanin/gekker.ogg
-      params:
-        volume: -5
-  - type: EmitSoundOnCollide
-    sound: *yap
-
-- type: entity
-  parent: BasePlushie
-  id: PlushieJester #Weh!
-  name: jester plushie
-  description: A dubious little creature getting up to mischief.
-  components:
-  - type: Sprite
-    sprite: _Floof/Objects/Fun/toys.rsi
-    state: plushie_jester
-
-- type: entity
-  parent: BasePlushie
-  id: PlushieSlips
-  name: janitor plushie
-  description: The silent cleaner, the one that you dont hear say "Weh"!
-  components:
-  - type: Sprite
-    sprite: _Floof/Objects/Fun/toys.rsi
-    state: plushie_slips
-  - type: EmitSoundOnUse
-    sound: &slipsSound
-      collection: ToySqueak
-      params:
-        volume: -100 # Effectively silent
-  - type: EmitSoundOnLand
-    sound: *slipsSound
-  - type: EmitSoundOnCollide
-    sound: *slipsSound
-  - type: EmitSoundOnActivate
-    sound: *slipsSound
-  - type: MeleeWeapon
-    soundHit: *slipsSound
-  - type: Tag
-    tags:
-    - Soap
-  - type: Slippery
-    slipData:
-      knockdownTime: 0.7
-      launchForwardsMultiplier: 0.5
-  - type: StepTrigger
-    intersectRatio: 0.2
-  - type: CollisionWake
-    enabled: false
-  - type: Physics
-    bodyType: Dynamic
-  - type: Fixtures
-    fixtures:
-      slips:
-        shape: &slipFix
-          !type:PhysShapeAabb
-          bounds: "-0.4,-0.3,0.4,0.3"
-        layer:
-        - SlipLayer
-        hard: false
-      fix1:
-        shape: *slipFix
-        density: 10
-        mask:
-        - ItemMask
-
-- type: entity
-  parent: PlushieHuman
-  id: PlushieWizard
-  name: Wizard plushie
-  description: A Wizard Plushie with glowing Purple and Blue eyes, This one has a not-so-evil aura to it, smells like violets.
-  components:
-  - type: Sprite
-    sprite: _Floof/Objects/Fun/floof_plush.rsi
-    state: wizard
-  - type: UseDelay
-    delay: 2.0
-  - type: EmitSoundOnActivate
-    sound: &womanlaugh
-      path: /Audio/Voice/Human/womanlaugh.ogg
-      params:
-        volume: 2
-  - type: EmitSoundOnUse
-    sound: *womanlaugh
-  - type: EmitSoundOnLand
-    sound: &cat_scream2
-      path: /Audio/Nyanotrasen/Voice/Felinid/cat_scream2.ogg
-      params:
-        variation: 0.05
-  - type: EmitSoundOnCollide
-    sound: *cat_scream2
-  - type: MeleeWeapon
-    soundHit: *cat_scream2
-
-- type: entity
-  parent: PlushieHuman
-  id: PlushieGrumpyCmoKitty
-  name: Grumpy CMO kitty plushie
-  description: Feels soft, but looks so angry... and smells like vanilla?
-  components:
-  - type: Sprite
-    sprite: _Floof/Objects/Fun/floof_plush.rsi
-    state: grumpycmo
-  - type: UseDelay
-    delay: 2.0
-  - type: EmitSoundOnActivate
-    sound: &cat_meow2
-      path: /Audio/Nyanotrasen/Voice/Felinid/cat_meow2.ogg
-      params:
-        volume: 2
-  - type: EmitSoundOnUse
-    sound: *cat_meow2
-  - type: EmitSoundOnLand
-    sound: &cat_hiss2
-      path: /Audio/Nyanotrasen/Voice/Felinid/cat_hiss2.ogg
-      params:
-        variation: 0.05
-  - type: EmitSoundOnCollide
-    sound: *cat_hiss2
-  - type: MeleeWeapon
-    soundHit: *cat_hiss2
-
-- type: entity
-  parent: PlushieHuman
-  id: PlushieExpieMobster
-  name: Expie mobster plushie
-  description: The weight of this plushie’s gaze makes you want to hand over all of your money. Why does the moff have a crown? IS THAT A GU—”
-  components:
-  - type: Sprite
-    sprite: _Floof/Objects/Fun/floof_plush.rsi
-    state: mobster
-  - type: UseDelay
-    delay: 2.0
-  - type: EmitSoundOnActivate
-    sound: &ltrifle_cock
-      path: /Audio/Weapons/Guns/Cock/ltrifle_cock.ogg
-      params:
-        volume: 2
-  - type: EmitSoundOnUse
-    sound: *ltrifle_cock
-  - type: EmitSoundOnLand
-    sound: &moth_chitter
-      path: /Audio/_DV/Voice/Chitinid/moth_chitter.ogg
-      params:
-        variation: 0.05
-  - type: EmitSoundOnCollide
-    sound: *moth_chitter
-  - type: MeleeWeapon
-    soundHit: *moth_chitter
-
-- type: entity
-  parent: PlushieHuman
-  id: PlushieMailTech
-  name: Mail tech plushie
-  description: Cargo's strongest soldiers, for when Delivery Must Complete. #the text is a refrence and its intended to be like that
-  components:
-  - type: Sprite
-    sprite: _Floof/Objects/Fun/floof_plush.rsi
-    state: mailtech
-  - type: UseDelay
-    delay: 2.0
-  - type: EmitSoundOnActivate
-    sound: &skates
-      path: /Audio/Items/Toys/skates.ogg
-      params:
-        volume: 2
-  - type: EmitSoundOnUse
-    sound: *skates
-  - type: EmitSoundOnLand
-    sound: &hit_kick
-      path: /Audio/Effects/hit_kick.ogg
-      params:
-        variation: 0.05
-  - type: EmitSoundOnCollide
-    sound: *hit_kick
-  - type: MeleeWeapon
-    soundHit: *hit_kick
-
-- type: entity
-  parent: PlushieExperiment
-  id: PlushieFlick #yip!
-  name: cybersun engineer plushie
-  description: Each plushie is given its soul by pressing it to a supermatter sliver, if you listen closely you can hear yourself getting cancer in real-time!
-  components:
-  - type: Sprite
-    sprite: _Floof/Objects/Fun/flickplushie.rsi
-    state: icon
-  - type: Item
-    sprite: _Floof/Objects/Fun/flickplushie.rsi
-    inhandVisuals:
-      left:
-      - state: inhand-left
-        shader: shaded
-      right:
-      - state: inhand-right
-        shader: shaded
-    heldPrefix: plushielizard
-  - type: Clothing
-    clothingVisuals:
-      head:
-      - state: equipped-HELMET
-        shader: shaded
-    quickEquip: false
-    sprite: Objects/Fun/toys.rsi
-    equippedPrefix: flick
-    slots:
-    - HEAD
-
-- type: entity
-  parent: PlushieHuman
-  id: PlushieDevil
-  name: Devil plushie
-  description: A Devil Plushie of a hellish half-wolf with fire within it's fur. The crackling of flame can be heard around it. It's rather warm!
-  components:
-  - type: Sprite
-    sprite: _Floof/Objects/Fun/floof_plush.rsi
-    state: devil
-  - type: UseDelay
-    delay: 5
-  - type: EmitSoundOnActivate
-    sound: &howl
-      path: /Audio/_DV/Voice/Vulpkanin/howl.ogg
-      params:
-        volume: 2
-  - type: EmitSoundOnUse
-    sound: *howl
-  - type: EmitSoundOnLand
-    sound: &dog_snarl1
-      path: /Audio/Voice/Vulpkanin/dog_snarl1.ogg
-      params:
-        variation: 0.05
-  - type: EmitSoundOnCollide
-    sound: *dog_snarl1
-  - type: MeleeWeapon
-    soundHit: /Audio/_Floof/Voice/Vulpkanin/gekker.ogg
-  - type: AmbientSound
-    range: 2
-    sound: &fireplace
-      path: /Audio/Ambience/Objects/fireplace.ogg
-      params:
-        volume: -18
-  - type: PointLight
-    color: '#CD8014FF'
-    radius: 1.8
-    energy: 0.75
-  - type: EmitSoundOnThrow
-    sound: /Audio/_Floof/Voice/Vulpkanin/vulpscream2.ogg
-  - type: EmitSoundOnSpawn
-    positional: True
-    sound: &devil_start
-      path: /Audio/_Goobstation/Ambience/Antag/devil_start.ogg
-      params:
-        volume: 1
-        maxDistance: 8
-
-- type: entity
-  parent: PlushieHuman
-  id: PlushieSatori
-  name: Soft squishy satori plushie
-  description: A plushie depicting a cuddly satori girl. The third eye tendril is painstakingly sewn on. This one is dressed in a dependable corpsman's outfit.
-  components:
-  - type: Sprite
-    sprite: _Floof/Objects/Fun/floof_plush.rsi
-    state: satori
-  - type: UseDelay
-    delay: 2.0
-  - type: EmitSoundOnActivate
-    sound: &toysqueak2
-      path: /Audio/Items/Toys/toysqueak2.ogg
-      params:
-        volume: 2
-  - type: EmitSoundOnUse
-    sound: *toysqueak2
-  - type: EmitSoundOnLand
-    sound: &toysqueakB
-      path: /Audio/Items/Toys/toysqueak2.ogg
-      params:
-        variation: 0.05
-  - type: EmitSoundOnCollide
-    sound: *toysqueakB
-  - type: MeleeWeapon
-    soundHit: *toysqueakB
-
-- type: entity
-  parent: BasePlushie
-  id: RedlizardPlushie
-  name: red lizard plushie
-  description: It's small, red, and adorable! Complete with small frills, and big black eyes.
-  components:
-  - type: Sprite
-    sprite: _Floof/Objects/Fun/redlizardplushie.rsi
-    state: icon
-  - type: Clothing
-    quickEquip: false
-    sprite: _Floof/Objects/Fun/redlizardplushie.rsi
-    slots:
-    - HEAD
-  - type: EmitSoundOnUse
-    sound:
-      path: /Audio/_Floof/Voice/Reptilian/yip.ogg
-      params:
-        volume: 1
-  - type: EmitSoundOnLand
-    sound: &landRL
-      path: /Audio/Nyanotrasen/Voice/Felinid/cat_purr1.ogg
-      params:
-        volume: 2
-        variation: 0.1
-  - type: EmitSoundOnCollide
-    sound: *landRL
-  - type: EmitSoundOnActivate
-    sound:
-      path: /Audio/_Floof/Voice/Reptilian/yip.ogg
-      params:
-        volume: 1
-  - type: MeleeWeapon
-    soundHit:
-      path: /Audio/Voice/Reptilian/reptilian_scream.ogg
-      params:
-        variation: 0.1
-        volume: 4
-
-- type: entity
-  parent: PlushieHuman
-  id: PlushieNonjudgmentalDemon
-  name: nonjudgmental demon plushie
-  description: Unfortunately, this one can't handle your paperwork for you.
-  components:
-  - type: Sprite
-    sprite: _Floof/Objects/Fun/floof_plush.rsi
-    state: nonjudgmentaldemon
-  - type: UseDelay
-    delay: 4.5
-  - type: EmitSoundOnActivate
-    sound: &printer
-      path: /Audio/Machines/printer.ogg
-  - type: EmitSoundOnUse
-    sound: *printer
-  - type: EmitSoundOnLand
-    sound: *printer
-  - type: EmitSoundOnCollide
-    sound: *printer
-  - type: MeleeWeapon
-    soundHit: *printer
-
-- type: entity
-  parent: PlushieHuman
-  id: PlushieItalian
-  name: Italian plushie
-  description: Fuggedaboutit...
-  components:
-  - type: Sprite
-    sprite: _Floof/Objects/Fun/floof_plush.rsi
-    state: italian
-  - type: UseDelay
-    delay: 2.0
-  - type: EmitSoundOnActivate
-    sound: &snap3
-      path: /Audio/Effects/Emotes/snap3.ogg
-      params:
-        volume: 2
-  - type: EmitSoundOnUse
-    sound: *snap3
-
-- type: entity
-  parent: PlushieHuman
-  id: PlushieStationMom
-  name: Station mom plushie
-  description: An adorably cozy plushie of a Captain and three of her kits! The kits are attached to the plushie with magnets.
-  components:
-  - type: Sprite
-    sprite: _Floof/Objects/Fun/floof_plush.rsi
-    state: mom
-  - type: UseDelay
-    delay: 2.0
-  - type: EmitSoundOnActivate
-    sound: &yip
-      path: /Audio/_Floof/Voice/Reptilian/yip.ogg
-  - type: EmitSoundOnUse
-    sound: *yip
-  - type: EmitSoundOnLand
-    sound: &fox_growl1
-      path: /Audio/_DV/Voice/Kitsune/fox_growl1.ogg
-  - type: EmitSoundOnCollide
-    sound: *fox_growl1
-  - type: MeleeWeapon
-    soundHit: *fox_growl1
-
-- type: entity
-  parent: PlushieHuman
-  id: PlushieHgiRepresentative
-  name: HGI representative plushie
-  description: A warm plushie of a popular Kitsune girl. The Hestia Galactic logo is sewn on the front of her chest.
-  components:
-  - type: Sprite
-    sprite: _Floof/Objects/Fun/floof_plush.rsi
-    state: hgi
-  - type: UseDelay
-    delay: 2.0
-  - type: EmitSoundOnActivate
-    sound: &fox2
-      path: /Audio/Animals/fox2.ogg
-      params:
-        volume: 2
-  - type: EmitSoundOnUse
-    sound: *fox2
-  - type: EmitSoundOnLand
-    sound: &fox13
-      path: /Audio/Animals/fox13.ogg
-      params:
-        variation: 0.05
-  - type: EmitSoundOnCollide
-    sound: *fox13
-  - type: MeleeWeapon
-    soundHit: *fox13
-
-- type: entity
-  parent: [BaseFleshlight, PlushieHuman]
-  id: CJTajaranPlushie
-  name: Chief Justice Tajaran Plushie
-  description: She asks that this plushie be treated with the dignity and respect it deserves.
-  components:
-  - type: Sprite
-    sprite: _Floof/Objects/Fun/floof_plush.rsi
-    state: cjtajaran
-  - type: UseDelay
-    delay: 2.0
-  - type: EmitSoundOnActivate
-    sound: &cat_growl1
-      path: /Audio/Nyanotrasen/Voice/Felinid/cat_growl1.ogg
-      params:
-        volume: 2
-  - type: EmitSoundOnUse
-    sound: *cat_growl1
-  - type: EmitSoundOnLand
-    sound: &cat_hiss1
-      path: /Audio/Nyanotrasen/Voice/Felinid/cat_hiss1.ogg
-      params:
-        variation: 0.05
-  - type: EmitSoundOnCollide
-    sound: *cat_hiss1
-  - type: MeleeWeapon
-    soundHit: *cat_hiss1
-
-- type: entity
-  parent: [BaseFleshlight, PlushieHuman]
-  id: WhiteManPlushie
-  name: White Man Plushie
-  description: Meet Potential Man! This plushie reeks of tobacco. Deckard not included.
-  components:
-  - type: Sprite
-    sprite: _Floof/Objects/Fun/floof_plush.rsi
-    state: whiteman
-  - type: UseDelay
-    delay: 2.0
-  - type: EmitSoundOnActivate
-    sound: &zippo_open1
-      path: /Audio/Items/Lighters/zippo_open.ogg
-      params:
-        volume: 1
-  - type: EmitSoundOnUse
-    sound: *zippo_open1
-  - type: EmitSoundOnLand
-    sound: &knocking
-      path: /Audio/Effects/glass_knock.ogg
-      params:
-        volume: 1
-  - type: EmitSoundOnCollide
-    sound: *knocking
-  - type: MeleeWeapon
-    soundHit: *knocking
-
-- type: entity
-  parent: [BaseFleshlight, PlushieExperiment]
-  id: PlushieRescueFox
-  name: Rescue Fox Plushie
-  description: This plushie struggles to stand up straight but still wills itself to do so in order to sit nicely on your shelf. The pin atop the beret is both made of real silver and not removable. Yaps sourced from a real arctic fox!
-  components:
-  - type: Sprite
-    sprite: _Floof/Objects/Fun/eusplushie.rsi
-    state: icon
-  - type: Item
-    sprite: _Floof/Objects/Fun/eusplushie.rsi
-    heldPrefix: plushielizard
-  - type: EmitSoundOnActivate
-    sound: *yap
-  - type: EmitSoundOnUse
-    sound: *yap
-  - type: EmitSoundOnLand
-    sound: &foxwhine1
-      path: /Audio/Animals/fox1.ogg
-      params:
-        volume: 1
-  - type: EmitSoundOnCollide
-    sound: *foxwhine1
-  - type: MeleeWeapon
-    soundHit: *foxwhine1
-
-- type: entity
-  parent: [BaseFleshlight, PlushieHuman]
-  id: SleepyMGPlushie
-  name: sleepy mystagogue plushie
-  description: It's Moira! She's so lifelike that the psionic aura emanating off of this plushie is uncomfortable to be around. There's no tag on her. Who made this? Comes with a magnet in her left hand!
-  components:
-  - type: Sprite
-    sprite: _Floof/Objects/Fun/floof_plush.rsi
-    state: sleepymg
-  - type: UseDelay
-    delay: 2.0
-  - type: EmitSoundOnActivate
-    sound: &beep1
-      path: /Audio/Effects/beep1.ogg
-      params:
-        volume: 2
-  - type: EmitSoundOnUse
-    sound: *beep1
-  - type: EmitSoundOnLand
-    sound: &robot-scream
-      path: /Audio/_EE/Voice/IPC/robot-scream.ogg
-  - type: EmitSoundOnCollide
-    sound: *robot-scream
-  - type: MeleeWeapon
-    soundHit: *robot-scream
-
-- type: entity
-  parent: [BaseFleshlight, PlushieHuman]
-  id: AngryOfficerPlushie
-  name: angry officer plushie
-  description: Made by Ars Vincendi's marketing department, this plushie whirrs just like the real thing. Watch out for the teeth, though! Comes with a magnet in her right hand.
-  components:
-  - type: Sprite
-    sprite: _Floof/Objects/Fun/floof_plush.rsi
-    state: angryofficer
-  - type: UseDelay
-    delay: 2.0
-  - type: EmitSoundOnActivate
-    sound: &whirr1
-      path: /Audio/_EE/Voice/IPC/whirr1.ogg
-      params:
-        volume: 3
-  - type: EmitSoundOnUse
-    sound: *whirr1
-  - type: EmitSoundOnLand
-    sound: *robot-scream
-  - type: EmitSoundOnCollide
-    sound: *robot-scream
-  - type: MeleeWeapon
-    soundHit: *robot-scream
-
-- type: entity
-  parent: [BaseFleshlight, PlushieHuman, Dropper]
-  id: BubblyNursePlushie
-  name: bubbly nurse plushie
-  description: A plushie depicting a boiling orange slime in a nurse outfit. It always seems to fall over no matter how you prop it up. It rumbles slightly when you squeeze it.
-  components:
-  - type: Sprite
-    sprite: _Floof/Objects/Fun/bubblynurse.rsi
-    layers:
-    - state: icon
-    - state: icon1
-      map: ["enum.SolutionContainerLayers.Fill"]
-      visibile: false
-  - type: SolutionContainerVisuals
-    maxFillLevels: 1
-    fillBaseName: icon
-    inHandsMaxFillLevels: 1
-    inHandsFillBaseName: -fill-
-  - type: UseDelay
-    delay: 1.0
-  - type: EmitSoundOnActivate
-    sound: *slimeLaugh
-  - type: EmitSoundOnUse
-    sound: &slimeBubble
-      path: /Audio/_Floof/Voice/Slime/s_bubble.ogg
-  - type: EmitSoundOnLand
-    sound: &fallTired
-      path: /Audio/Effects/bodyfall4.ogg
-  - type: EmitSoundOnCollide
-    sound: &slimeScreamF
-      path: /Audio/_Floof/Voice/Slime/slime_scream_f1.ogg
-  - type: MeleeWeapon
-    soundHit: *slimeSquish
-  - type: SolutionContainerManager
-    solutions:
-      injector:
-        maxVol: 5
-      fleshlight:
-        maxVol: 10
-  - type: Edible
-    edible: Drink
-    destroyOnEmpty: false
-    utensil: None
-    solution: fleshlight
-    useSound:
-      collection: Bubbles
-  - type: Item
-    sprite: _Floof/Objects/Fun/bubblynurse.rsi
-    size: Tiny
-  - type: Clothing
-    quickEquip: false
-    sprite: _Floof/Objects/Fun/bubblynurse.rsi
-    slots:
-    - HEAD
-
-
-
-- type: entity
-  parent: [BasePlushie, BaseFleshlight]
-  id: StoicPsionicPlushie
-  name: Stoic psionic plushie
-  description: A plushie resembling a mute telepath. The ears are bobbleheads, and there's fake telekinetic hands made out of lace strips that dangle from it like tassels.
-  components:
-  - type: Sprite
-    sprite: _Floof/Objects/Fun/twoplushie.rsi
-    layers:
-    - state: icon
-  - type: UseDelay
-    delay: 2.0
-  - type: EmitSoundOnActivate
-    sound: &toysqueak3
-      path: /Audio/Items/Toys/toysqueak2.ogg
-      params:
-        volume: 1.6
-        variation: 0.08
-  - type: EmitSoundOnUse
-    sound:
-      path: /Audio/Items/Toys/toysqueak1.ogg
-      params:
-        volume: 1
-        variation: 0.08
-  - type: EmitSoundOnLand
-    sound: &toysqueakC
-      path: /Audio/Items/Toys/toysqueak2.ogg
-      params:
-        volume: 1.6
-        variation: 0.08
-  - type: EmitSoundOnCollide
-    sound: *toysqueakC
-  - type: MeleeWeapon
-    soundHit: *toysqueakC
-  - type: PointLight
-    color: '#E1BAFFFF'
-    radius: 1.8
-    energy: 0.75
-  - type: SolutionContainerManager
-    solutions:
-      fleshlight:
-        maxVol: 30
-  - type: Edible
-    edible: Drink
-    destroyOnEmpty: false
-    utensil: None
-    solution: fleshlight
-  - type: SolutionTransfer
-    transferAmount: 5
-    maxTransferAmount: 10
-    minTransferAmount: 1
-    canChangeTransferAmount: true
-  - type: UserInterface
-    interfaces:
-      enum.TransferAmountUiKey.Key:
-        type: TransferAmountBoundUserInterface
-  - type: Spillable
-    solution: fleshlight
-  - type: DrawableSolution
-    solution: fleshlight
-  - type: RefillableSolution
-    solution: fleshlight
-  - type: DrainableSolution
-    solution: fleshlight
-  - type: ExaminableSolution
-    solution: fleshlight
-  - type: Tag
-    tags:
-    - Fleshlight
-  - type: Item
-    sprite: _Floof/Objects/Fun/twoplushie.rsi
-    size: Tiny
-  - type: Clothing
-    quickEquip: false
-    sprite: _Floof/Objects/Fun/twoplushie.rsi
-    slots:
-    - HEAD
-    
-- type: entity
-  parent: PlushieHuman
-  id: MoodyChemistPlushie
-  name: moody chemist plushie
-  description: You get a feeling that this plush doesn't want you holding it. If you address it calmly, you might just hear back a "greetings". The antennae and wings are made of a soft faux fur.
-  components:
-  - type: Sprite
-    sprite: _Floof/Objects/Fun/moodychemist.rsi
-    state: icon
-  - type: UseDelay
-    delay: 1.0
-  - type: Item
-    sprite: _Floof/Objects/Fun/moodychemist.rsi
-    inhandVisuals:
-      left:
-      - state: inhand-left
-        shader: shaded
-      right:
-      - state: inhand-right
-        shader: shaded
-    heldPrefix: plushielizard
-  - type: EmitSoundOnActivate
-    sound: &mothSigh
-      path: /Audio/_Starlight/Voice/Moth/moth_sigh.ogg
-  - type: EmitSoundOnUse
-    sound: *mothSigh
-  - type: EmitSoundOnLand
-    sound: *mothScream
-  - type: EmitSoundOnCollide
-    sound: *mothScream
-  - type: MeleeWeapon
-    soundHit: &mothExclaim
-      path: /Audio/_Starlight/Voice/Moth/moth_exclaim.ogg 
-  - type: Clothing
-    clothingVisuals:
-      head:
-      - state: equipped-HELMET
-        shader: shaded
-    quickEquip: false
-    sprite: Objects/Fun/toys.rsi
-    slots:
-    - HEAD
+#- type: entity # CS14 - Remove all personal plushies
+#  parent: PlushieHuman
+#  id: PlushieChillHuman
+#  name: chill human plushie
+#  description: It's just a chill lill dude.
+#  components:
+#  - type: Sprite
+#    sprite: _Floof/Objects/Fun/floof_plush.rsi
+#    state: chill
+#
+#- type: entity
+#  parent: PlushieHuman
+#  id: PlushieCentCom
+#  name: Central Command plushie
+#  description: Your own personal CentCom Pal!
+#  components:
+#  - type: Sprite
+#    sprite: _Floof/Objects/Fun/floof_plush.rsi
+#    state: pepper
+#  - type: UseDelay
+#    delay: 1.5
+#  - type: EmitSoundOnUse
+#    sound:
+#      path: /Audio/Animals/mouse_squeak.ogg
+#      params:
+#        volume: 1
+#  - type: EmitSoundOnActivate
+#    sound:
+#      path: /Audio/Animals/mouse_squeak.ogg
+#      params:
+#        volume: 1
+#  - type: EmitSoundOnLand
+#    sound: &landCentcom
+#      path: /Audio/Animals/mouse_squeak.ogg
+#  - type: EmitSoundOnCollide
+#    sound: *landCentcom
+#
+#- type: entity
+#  parent: PlushieHuman
+#  id: PlushieSapphicHarpyPlushie
+#  name: Sapphic harpy plushie
+#  description: A Plushie of a harpy. A attached label reads 'Come to the orchard in Spring...'.
+#  components:
+#  - type: Sprite
+#    sprite: _Floof/Objects/Fun/floof_plush.rsi
+#    state: harpy
+#  - type: UseDelay
+#    delay: 3.0
+#  - type: EmitSoundOnUse
+#    sound:
+#      path: /Audio/_DV/Voice/Harpy/chirp1.ogg
+#      params:
+#        volume: 1
+#  - type: EmitSoundOnLand
+#    sound: &landCaw
+#      path: /Audio/_DV/Voice/Harpy/caw1.ogg
+#  - type: EmitSoundOnCollide
+#    sound: *landCaw
+#  - type: EmitSoundOnActivate
+#    sound:
+#      path: /Audio/_DV/Voice/Harpy/chirp1.ogg
+#      params:
+#        volume: 1
+#  - type: MeleeWeapon
+#    soundHit:
+#      path: /Audio/Nyanotrasen/Voice/Felinid/cat_scream1.ogg
+#      params:
+#        variation: 0.05
+#        volume: 4
+#
+#- type: entity
+#  parent: PlushieHuman
+#  id: PlushieSlimeBartender
+#  name: Slimetender plushie
+#  description: A bartender plushie, this one is all slimey. It smells like oranges and cheap cologne.
+#  components:
+#  - type: Sprite
+#    sprite: _Floof/Objects/Fun/floof_plush.rsi
+#    state: slimebartender
+#  - type: UseDelay
+#    delay: 1.0
+#  - type: EmitSoundOnUse
+#    sound: &slimePop
+#      path: /Audio/_Floof/Voice/Slime/s_pop.ogg
+#      params:
+#        volume: 2
+#        variation: 0.05
+#  - type: MeleeWeapon
+#    soundHit: &slimeLaugh
+#      path: /Audio/_Floof/Voice/Slime/slime_laugh_f1.ogg
+#      params:
+#        variation: 0.20
+#        volume: 4
+#  - type: EmitSoundOnLand
+#    sound: *slimeLaugh
+#  - type: EmitSoundOnActivate
+#    sound: *slimePop
+#  - type: EmitSoundOnCollide
+#    sound: *slimeLaugh
+#
+#- type: entity
+#  parent: PlushieHuman
+#  id: PlushieGrumpyQuartermaster
+#  name: Grumpy Quartermaster plushie
+#  description: A plushie of a human cargonian, looks unimpressed. Smells like oak.
+#  components:
+#  - type: Sprite
+#    sprite: _Floof/Objects/Fun/floof_plush.rsi
+#    state: grumpyqm
+#  - type: UseDelay
+#    delay: 3.0
+#  - type: EmitSoundOnUse
+#    sound:
+#      path: /Audio/Items/Lighters/zippo_open.ogg
+#      params:
+#        volume: 1
+#  - type: EmitSoundOnLand
+#    sound: &landQm
+#      path: /Audio/Effects/kaching.ogg
+#      params:
+#        volume: 1
+#  - type: EmitSoundOnCollide
+#    sound: *landQm
+#  - type: EmitSoundOnActivate
+#    sound:
+#      path: /Audio/Items/Lighters/zippo_open.ogg
+#      params:
+#        volume: 1
+#  - type: MeleeWeapon
+#    soundHit:
+#      path: /Audio/Effects/kaching.ogg
+#      params:
+#        volume: 1
+#
+#- type: entity
+#  parent: [BaseFleshlight, PlushieHuman]
+#  id: PlushieHardcoreDj
+#  name: Hardcore DJ plushie
+#  description: You're not sure how, you're not sure why, but you're overwhelmed with the urge to deepfry this thing.
+#  components:
+#  - type: Sprite
+#    sprite: _Floof/Objects/Fun/floof_plush.rsi
+#    state: hardcoredj
+#  - type: UseDelay
+#    delay: 3.0
+#  - type: EmitSoundOnUse
+#    sound: &useDJ
+#      path: /Audio/Nyanotrasen/Voice/Felinid/cat_purr1.ogg
+#      params:
+#        volume: 1
+#  - type: EmitSoundOnLand
+#    sound: &landDj
+#      path: /Audio/Nyanotrasen/Voice/Felinid/cat_meow3.ogg
+#  - type: EmitSoundOnCollide
+#    sound: *landDj
+#  - type: EmitSoundOnActivate
+#    sound:
+#      path: /Audio/Nyanotrasen/Voice/Felinid/cat_purr1.ogg
+#      params:
+#        volume: 1
+#  - type: MeleeWeapon
+#    soundHit:
+#      path: /Audio/Nyanotrasen/Voice/Felinid/cat_meow3.ogg
+#      params:
+#        variation: 0.05
+#        volume: 4
+#  - type: Edible
+#    edible: Drink
+#    destroyOnEmpty: false
+#    utensil: None
+#    solution: fleshlight
+#    useSound: *useDJ
+#  - type: SolutionContainerManager
+#    solutions:
+#      fleshlight:
+#        maxVol: 10
+#  - type: SolutionTransfer
+#    transferAmount: 5
+#    maxTransferAmount: 10
+#    minTransferAmount: 1
+#    canChangeTransferAmount: true
+#  - type: UserInterface
+#    interfaces:
+#      enum.TransferAmountUiKey.Key:
+#        type: TransferAmountBoundUserInterface
+#  - type: Spillable
+#    solution: fleshlight
+#  - type: DrawableSolution
+#    solution: fleshlight
+#  - type: RefillableSolution
+#    solution: fleshlight
+#  - type: DrainableSolution
+#    solution: fleshlight
+#  - type: ExaminableSolution
+#    solution: fleshlight
+#  - type: Tag
+#    tags:
+#    - Fleshlight
+#
+#- type: entity
+#  parent: PlushieHuman
+#  id: PlushieHos
+#  name: Head of security plushie
+#  description: The person under the suit no longer matters, this plushie represents the ideal head of security form.
+#  components:
+#  - type: Sprite
+#    sprite: _Floof/Objects/Fun/floof_plush.rsi
+#    state: moss
+#  - type: UseDelay
+#    delay: 2.0
+#  - type: EmitSoundOnUse
+#    sound:
+#      path: /Audio/Items/drink.ogg
+#      params:
+#        volume: 1
+#  - type: EmitSoundOnLand
+#    sound: &landHos
+#      path: /Audio/Effects/egloves.ogg
+#  - type: EmitSoundOnCollide
+#    sound: *landHos
+#  - type: EmitSoundOnActivate
+#    sound:
+#      path: /Audio/Items/drink.ogg
+#      params:
+#        volume: 1
+#  - type: MeleeWeapon
+#    soundHit:
+#      path: /Audio/Effects/egloves.ogg
+#      params:
+#        variation: 0.05
+#        volume: 4
+#
+#- type: entity
+#  parent: PlushieHuman
+#  id: PlushieRatLogisticsOfficer
+#  name: rat logistics officer
+#  description: This plushie smells like milk, the tag reads "Product of Donk Co."
+#  components:
+#  - type: Sprite
+#    sprite: _Floof/Objects/Fun/floof_plush.rsi
+#    state: ratgirl
+#  - type: UseDelay
+#    delay: 3.0
+#  - type: EmitSoundOnUse
+#    sound:
+#      path: /Audio/Items/Toys/mousesqueek.ogg
+#      params:
+#        volume: 2
+#  - type: EmitSoundOnLand
+#    sound: &landLo
+#      path: /Audio/_Floof/Voice/Rodentia/Rat_Scream_01.ogg
+#  - type: EmitSoundOnCollide
+#    sound: *landLo
+#  - type: EmitSoundOnActivate
+#    sound:
+#      path: /Audio/Items/Toys/mousesqueek.ogg
+#      params:
+#        volume: 2
+#  - type: MeleeWeapon
+#    soundHit:
+#      path: /Audio/_Floof/Voice/Rodentia/Rat_Scream_01.ogg
+#      params:
+#        variation: 0.05
+#        volume: 4
+#
+#- type: entity
+#  parent: PlushieHuman
+#  id: PlushieBunnyChiefMedicalOfficer
+#  name: bunny chief medical officer
+#  description: This plushie smells like carrots and has an aura of non-violence
+#  components:
+#  - type: Sprite
+#    sprite: _Floof/Objects/Fun/floof_plush.rsi
+#    state: CMObun
+#  - type: UseDelay
+#    delay: 3.0
+#  - type: EmitSoundOnUse
+#    sound:
+#      path: /Audio/Items/Toys/mousesqueek.ogg
+#      params:
+#        volume: 2
+#  - type: EmitSoundOnLand
+#    sound: &landCmo
+#      path: /Audio/_Floof/Voice/Rodentia/Rat_Scream_01.ogg
+#  - type: EmitSoundOnCollide
+#    sound: *landCmo
+#  - type: EmitSoundOnActivate
+#    sound:
+#      path: /Audio/Items/Toys/mousesqueek.ogg
+#      params:
+#        volume: 2
+#  - type: MeleeWeapon
+#    soundHit:
+#      path: /Audio/_Floof/Voice/Rodentia/Rat_Scream_01.ogg
+#      params:
+#        variation: 0.05
+#        volume: 4
+#
+#- type: entity
+#  parent: PlushieHuman
+#  id: PlushieSillyResomi
+#  name: Silly Resomi plushie
+#  description: A squishy resomi plush that carries the faint scent of strawberries and vanilla.
+#  components:
+#  - type: Sprite
+#    sprite: _Floof/Objects/Fun/floof_plush.rsi
+#    state: sillyresomi
+#  - type: UseDelay
+#    delay: 3.0
+#  - type: EmitSoundOnUse
+#    sound: &avaliSpeak
+#      path: /Audio/_Floof/Voice/Avali/avali_1.ogg
+#      params:
+#        volume: 1
+#  - type: EmitSoundOnLand
+#    sound: &landAvali
+#      path: /Audio/_Floof/Voice/Avali/avali_scream.ogg
+#  - type: EmitSoundOnCollide
+#    sound: *landAvali
+#  - type: EmitSoundOnActivate
+#    sound:
+#      path: /Audio/_RMC14/Voice/Avali/avali_laugh.ogg
+#      params:
+#        volume: 1
+#  - type: MeleeWeapon
+#    soundHit: *landAvali
+#
+#
+#- type: entity
+#  parent: PlushieHuman
+#  id: PlushieAvianMysta
+#  name: Avian mysta plushie
+#  description: A fluffy bird plushie that feels like it's slightly radiating glimmer.. Maybe you're just imagining it.
+#  components:
+#  - type: Sprite
+#    sprite: _Floof/Objects/Fun/floof_plush.rsi
+#    state: crow
+#  - type: UseDelay
+#    delay: 1.0
+#  - type: EmitSoundOnUse
+#    sound:
+#      path: /Audio/_DV/Voice/Harpy/caw1.ogg
+#      params:
+#        volume: 2
+#  - type: EmitSoundOnLand
+#    sound: &landVox
+#      path: /Audio/Voice/Vox/shriek1.ogg
+#  - type: EmitSoundOnCollide
+#    sound: *landVox
+#  - type: EmitSoundOnActivate
+#    sound:
+#      path: /Audio/_DV/Voice/Harpy/caw1.ogg
+#      params:
+#        volume: 2
+#  - type: MeleeWeapon
+#    soundHit:
+#      path: /Audio/Voice/Vox/shriek1.ogg
+#      params:
+#        variation: 0.05
+#        volume: 4
+#
+#- type: entity
+#  parent: [PlushieHuman, BaseFleshlight]
+#  id: PlushieBunnyStressRelief
+#  name: Bunny stress relief plushie
+#  description: This plushie smells sweet and feels super soft to the touch. Great for relieving stress in every way.
+#  components:
+#  - type: Sprite
+#    sprite: _Floof/Objects/Fun/floof_plush.rsi
+#    state: stressbunny
+#  - type: UseDelay
+#    delay: 1.0
+#  - type: EmitSoundOnUse
+#    sound:
+#      path: /Audio/Items/Toys/mousesqueek.ogg
+#      params:
+#        volume: 2
+#  - type: EmitSoundOnLand
+#    sound: &landBunny
+#      path: /Audio/Animals/mouse_squeak.ogg
+#  - type: EmitSoundOnCollide
+#    sound: *landBunny
+#  - type: EmitSoundOnActivate
+#    sound:
+#      path: /Audio/Items/Toys/mousesqueek.ogg
+#      params:
+#        volume: 2
+#  - type: MeleeWeapon
+#    soundHit:
+#      path: /Audio/Animals/mouse_squeak.ogg
+#      params:
+#        variation: 0.05
+#        volume: 1.2
+#  - type: Edible
+#    edible: Drink
+#    destroyOnEmpty: false
+#    utensil: None
+#    solution: fleshlight
+#  - type: SolutionContainerManager
+#    solutions:
+#      fleshlight:
+#        maxVol: 10
+#  - type: SolutionTransfer
+#    transferAmount: 5
+#    maxTransferAmount: 10
+#    minTransferAmount: 1
+#    canChangeTransferAmount: true
+#  - type: UserInterface
+#    interfaces:
+#      enum.TransferAmountUiKey.Key:
+#        type: TransferAmountBoundUserInterface
+#  - type: Spillable
+#    solution: fleshlight
+#  - type: DrawableSolution
+#    solution: fleshlight
+#  - type: RefillableSolution
+#    solution: fleshlight
+#  - type: DrainableSolution
+#    solution: fleshlight
+#  - type: ExaminableSolution
+#    solution: fleshlight
+#  - type: Tag
+#    tags:
+#    - Fleshlight
+#
+#- type: entity
+#  parent: PlushieHuman
+#  id: PlushieERTFox
+#  name: ERT fox plushie
+#  description: Smells faintly of coffee and sterile surgical tools. She looks tired...
+#  components:
+#  - type: Sprite
+#    sprite: _Floof/Objects/Fun/floof_plush.rsi
+#    state: ertfox
+#  - type: UseDelay
+#    delay: 3.0
+#  - type: EmitSoundOnUse
+#    sound:
+#      path: /Audio/Items/hypospray.ogg
+#      params:
+#        volume: 2
+#  - type: EmitSoundOnLand
+#    sound: &yap
+#      path: /Audio/_Floof/Voice/Vulpkanin/yap.ogg
+#      params:
+#        volume: -1
+#        variation: 0.05
+#  - type: EmitSoundOnCollide
+#    sound: *yap
+#  - type: EmitSoundOnActivate
+#    sound:
+#      path: /Audio/Items/hypospray.ogg
+#      params:
+#        volume: 2
+#  - type: MeleeWeapon
+#    soundHit: *yap
+#
+#- type: entity
+#  parent: PlushieHuman
+#  id: PlushieArachneNobility
+#  name: Arachne Nobility Plushie
+#  description: Soft as spider silk, this arachne plushie is here to be of assistance. Do not poke, submit to them poking you instead!
+#  components:
+#  - type: Sprite
+#    sprite: _Floof/Objects/Fun/floof_plush.rsi
+#    state: noblearachne
+#  - type: UseDelay
+#    delay: 3.0
+#  - type: EmitSoundOnUse
+#    sound:
+#      path: /Audio/Voice/Human/womanlaugh.ogg
+#      params:
+#        volume: 2
+#  - type: EmitSoundOnLand
+#    sound: &landArachnid
+#      path: /Audio/Voice/Arachnid/arachnid_laugh.ogg
+#  - type: EmitSoundOnCollide
+#    sound: *landArachnid
+#  - type: EmitSoundOnActivate
+#    sound:
+#      path: /Audio/Voice/Human/womanlaugh.ogg
+#      params:
+#        volume: 2
+#  - type: MeleeWeapon
+#    soundHit:
+#      path: /Audio/Voice/Arachnid/arachnid_laugh.ogg
+#      params:
+#        variation: 0.05
+#        volume: 4
+#
+#- type: entity
+#  parent: PlushieHuman
+#  id: PlushieEldritchCaptain
+#  name: Eldritch captain plushie
+#  description: This odd plushie semi-seems to be watching you somehow, and its eyes glow in the dark... Wait, why can it do th-
+#  components:
+#  - type: Sprite
+#    sprite: _Floof/Objects/Fun/floof_plush.rsi
+#    state: eldrichcap
+#  - type: UseDelay
+#    delay: 3.0
+#  - type: EmitSoundOnUse
+#    sound: &shadekinMar
+#      path: /Audio/_Floof/Voice/Shadowkin/mar.ogg
+#      params:
+#        volume: 2
+#  - type: EmitSoundOnLand
+#    sound: &slimeScreamM
+#      path: /Audio/_Floof/Voice/Slime/slime_scream_m1.ogg
+#  - type: EmitSoundOnActivate
+#    sound: *shadekinMar
+#  - type: MeleeWeapon
+#    soundHit: *slimeScreamM
+#  - type: EmitSoundOnCollide
+#    sound: *slimeScreamM
+#
+#- type: entity
+#  parent: PlushieHuman
+#  id: PlushieLargeTailedFox
+#  name: Large-tailed fox plushie
+#  description: A perpetually warm plushie with a massive and fluffy tail. It's practically begging to be carried around. Comes with a miniature defibrillator! Manufactured by Donk Co. in cooperation with Interdyne Pharmaceuticals.
+#  components:
+#  - type: Sprite
+#    sprite: _Floof/Objects/Fun/floof_plush.rsi
+#    state: largetail
+#  - type: UseDelay
+#    delay: 3.0
+#  - type: EmitSoundOnUse
+#    sound:
+#      path: /Audio/Animals/fox_squeak.ogg
+#      params:
+#        volume: 2
+#  - type: EmitSoundOnLand
+#    sound: &landTailedFox
+#      path: /Audio/Effects/sparks4.ogg
+#  - type: EmitSoundOnCollide
+#    sound: *landTailedFox
+#  - type: EmitSoundOnActivate
+#    sound:
+#      path: /Audio/Animals/fox_squeak.ogg
+#      params:
+#        volume: 2
+#  - type: MeleeWeapon
+#    soundHit:
+#      path: /Audio/Effects/sparks4.ogg
+#      params:
+#        variation: 0.05
+#        volume: 4
+#
+#- type: entity
+#  parent: PlushieHuman
+#  id: PlushieTruePirateCaptain
+#  name: True Pirate Captain Plushie
+#  description: I'm the Captain now... This plushie seems to be covered with rust.
+#  components:
+#  - type: Sprite
+#    sprite: _Floof/Objects/Fun/floof_plush.rsi
+#    state: rust
+#  - type: UseDelay
+#    delay: 300.0
+#  - type: EmitSoundOnUse
+#    sound:
+#      path: /Audio/Effects/explosionfar.ogg
+#      params:
+#        volume: 2
+#  - type: EmitSoundOnLand
+#    sound: &landTrueCap
+#      path: /Audio/Effects/picaxe2.ogg
+#  - type: EmitSoundOnCollide
+#    sound: *landTrueCap
+#  - type: EmitSoundOnActivate
+#    sound:
+#      path: /Audio/Effects/explosionfar.ogg
+#      params:
+#        volume: 2
+#  - type: MeleeWeapon
+#    soundHit:
+#      path: /Audio/Effects/picaxe2.ogg
+#      params:
+#        variation: 0.05
+#        volume: 4
+#
+#- type: entity
+#  parent: PlushieHuman
+#  id: PlushieHawaiianShirtDoggo
+#  name: Hawaiian shirt doggo plushie
+#  description: A plushie of a vulp wearing a red hawaiian shirt and a toothy grin. Smells like oranges.
+#  components:
+#  - type: Sprite
+#    sprite: _Floof/Objects/Fun/floof_plush.rsi
+#    state: hawaiidoggo
+#  - type: UseDelay
+#    delay: 3.0
+#  - type: EmitSoundOnActivate
+#    sound: &toySqueak
+#      path: /Audio/Items/Toys/toysqueak1.ogg
+#      params:
+#        volume: 2
+#  - type: EmitSoundOnUse
+#    sound: *toySqueak
+#  - type: EmitSoundOnLand
+#    sound: &vulpScream
+#      path: /Audio/_Floof/Voice/Vulpkanin/vulpscream2.ogg
+#  - type: MeleeWeapon
+#    soundHit: *vulpScream
+#  - type: EmitSoundOnCollide
+#    sound: *vulpScream
+#
+#- type: entity
+#  parent: PlushieHuman
+#  id: PlushieTiredCargoTechPlushie
+#  name: Tired cargo tech plushie
+#  description: Smells like welding fuel. A tag on the side says it’s made from recycled materials. Manufactured by AR.
+#  components:
+#  - type: Sprite
+#    sprite: _Floof/Objects/Fun/floof_plush.rsi
+#    state: tiredcargo
+#  - type: UseDelay
+#    delay: 3.0
+#  - type: EmitSoundOnActivate
+#    sound:
+#      path: /Audio/Voice/Arachnid/arachnid_chitter.ogg
+#      params:
+#        volume: 2
+#  - type: EmitSoundOnUse
+#    sound:
+#      path: /Audio/Voice/Arachnid/arachnid_chitter.ogg
+#      params:
+#        volume: 2
+#  - type: EmitSoundOnLand
+#    sound: &landTired
+#      path: /Audio/Voice/Arachnid/arachnid_scream.ogg
+#  - type: EmitSoundOnCollide
+#    sound: *landTired
+#  - type: MeleeWeapon
+#    soundHit:
+#      path: /Audio/Voice/Arachnid/arachnid_scream.ogg
+#      params:
+#        variation: 0.05
+#        volume: 4
+#
+#- type: entity
+#  parent: PlushieHuman
+#  id: PlushieUnholyRed
+#  name: Unholy red plushie
+#  description: Good grief, it's the red.
+#  components:
+#  - type: Sprite
+#    sprite: _Floof/Objects/Fun/floof_plush.rsi
+#    state: unholyred
+#  - type: UseDelay
+#    delay: 3.0
+#  - type: EmitSoundOnActivate
+#    sound: &metalBreak
+#      path: /Audio/Effects/metal_break3.ogg
+#      params:
+#        volume: 2
+#  - type: EmitSoundOnUse
+#    sound: *metalBreak
+#  - type: EmitSoundOnLand
+#    sound: &slimeSquish
+#      path: /Audio/Voice/Slime/slime_squish.ogg
+#      params:
+#        volume: 1
+#  - type: MeleeWeapon
+#    soundHit: *slimeSquish
+#  - type: EmitSoundOnCollide
+#    sound: *slimeSquish
+#
+#- type: entity
+#  parent: PlushieHuman
+#  id: PlushieDetectiveKitty
+#  name: Detective kitty plushie
+#  description: A cute and rather generic-looking kitty with a little fedora and a rather rough-looking detective's trench coat! It smells faintly of bluespace...
+#  components:
+#  - type: Sprite
+#    sprite: _Floof/Objects/Fun/floof_plush.rsi
+#    state: detective
+#  - type: UseDelay
+#    delay: 3.0
+#  - type: EmitSoundOnActivate
+#    sound:
+#      path: /Audio/Nyanotrasen/Voice/Felinid/cat_meow1.ogg
+#      params:
+#        volume: 2
+#  - type: EmitSoundOnUse
+#    sound:
+#      path: /Audio/Nyanotrasen/Voice/Felinid/cat_meow1.ogg
+#      params:
+#        volume: 2
+#  - type: EmitSoundOnLand
+#    sound: &landCat
+#      path: /Audio/Nyanotrasen/Voice/Felinid/cat_scream2.ogg
+#  - type: EmitSoundOnCollide
+#    sound: *landCat
+#  - type: MeleeWeapon
+#    soundHit:
+#      path: /Audio/Nyanotrasen/Voice/Felinid/cat_scream2.ogg
+#      params:
+#        variation: 0.05
+#        volume: 4
+#
+#- type: entity
+#  parent: PlushieHuman
+#  id: PlushieUrsineGal
+#  name: Ursine gal plushie
+#  description: It's surprisingly soft and squeezable. Smells of xenos.
+#  components:
+#  - type: Sprite
+#    sprite: _Floof/Objects/Fun/floof_plush.rsi
+#    state: ursinegal
+#  - type: UseDelay
+#    delay: 3.0
+#  - type: EmitSoundOnActivate
+#    sound:
+#      path: /Audio/Animals/bear.ogg
+#      params:
+#        volume: 2
+#  - type: EmitSoundOnUse
+#    sound:
+#      path: /Audio/Animals/bear.ogg
+#      params:
+#        volume: 2
+#  - type: EmitSoundOnLand
+#    sound: &landUrsine
+#      path: /Audio/Weapons/Xeno/alien_claw_flesh3.ogg
+#  - type: EmitSoundOnCollide
+#    sound: *landUrsine
+#  - type: MeleeWeapon
+#    soundHit:
+#      path: /Audio/Weapons/Xeno/alien_claw_flesh3.ogg
+#      params:
+#        variation: 0.05
+#        volume: 4
+#
+#- type: entity
+#  parent: PlushieHuman
+#  id: PlushieStealthyBird
+#  name: Stealthy bird plushie
+#  description: Stelf! #misspelled on purpouse
+#  components:
+#  - type: Sprite
+#    sprite: _Floof/Objects/Fun/floof_plush.rsi
+#    state: harpy2
+#  - type: UseDelay
+#    delay: 3.0
+#  - type: EmitSoundOnActivate
+#    sound:
+#      path: /Audio/_Floof/Voice/Harpy/harpy_coo3.ogg
+#      params:
+#        volume: 2
+#  - type: EmitSoundOnUse
+#    sound:
+#      path: /Audio/_Floof/Voice/Harpy/harpy_coo3.ogg
+#      params:
+#        volume: 2
+#  - type: EmitSoundOnLand
+#    sound: &landStealthy
+#      path: /Audio/_DV/Voice/Harpy/caw1.ogg
+#  - type: EmitSoundOnCollide
+#    sound: *landStealthy
+#  - type: MeleeWeapon
+#    soundHit:
+#      path: /Audio/_DV/Voice/Harpy/caw1.ogg
+#      params:
+#        variation: 0.05
+#        volume: 4
+#
+#- type: entity
+#  parent: PlushieHuman
+#  id: PlushieMedicalHarpy
+#  name: Medical harpy plushie
+#  description: This plushie gives you the sense that it just wants to be helpful.
+#  components:
+#  - type: Sprite
+#    sprite: _Floof/Objects/Fun/floof_plush.rsi
+#    state: harpy3
+#  - type: UseDelay
+#    delay: 6.0
+#  - type: EmitSoundOnActivate
+#    sound:
+#      path: /Audio/_DV/Medical/CrewMonitoring/crew_alert.ogg
+#      params:
+#        volume: 2
+#  - type: EmitSoundOnUse
+#    sound:
+#      path: /Audio/_DV/Medical/CrewMonitoring/crew_alert.ogg
+#      params:
+#        volume: 2
+#  - type: EmitSoundOnLand
+#    sound: &landMedical
+#      path: /Audio/_DV/Voice/Harpy/caw1.ogg
+#  - type: EmitSoundOnCollide
+#    sound: *landMedical
+#  - type: MeleeWeapon
+#    soundHit:
+#      path: /Audio/_DV/Voice/Harpy/caw1.ogg
+#      params:
+#        variation: 0.05
+#        volume: 4
+#
+#- type: entity
+#  parent: PlushieHuman
+#  id: PlushieElectricIPC
+#  name: Electric IPC plushie
+#  description: A strangely comfortable plushie. It smells rather sweet, though you swear there’s a faint electrical buzz in your fingers when you hold it.
+#  components:
+#  - type: Sprite
+#    sprite: _Floof/Objects/Fun/floof_plush.rsi
+#    state: electric
+#  - type: UseDelay
+#    delay: 3.0
+#  - type: EmitSoundOnActivate
+#    sound:
+#      path: /Audio/Effects/Cargo/ping.ogg
+#      params:
+#        volume: 2
+#  - type: EmitSoundOnUse
+#    sound:
+#      path: /Audio/Effects/Cargo/ping.ogg
+#      params:
+#        volume: 2
+#  - type: EmitSoundOnLand
+#    sound: &landCuddly
+#      path: /Audio/Effects/sparks2.ogg
+#  - type: EmitSoundOnCollide
+#    sound: *landCuddly
+#  - type: MeleeWeapon
+#    soundHit:
+#      path: /Audio/Effects/sparks2.ogg
+#      params:
+#        variation: 0.05
+#        volume: 4
+#
+#- type: entity
+#  parent: PlushieHuman
+#  id: PlushieCuddlyIPC
+#  name: Cuddly IPC plushie
+#  description: This plump, pink IPC plushie is extra-huggable, to the point of being a little bulky! It has the left half of a matching tag.
+#  components:
+#  - type: Sprite
+#    sprite: _Floof/Objects/Fun/floof_plush.rsi
+#    state: cuddlyipc
+#  - type: UseDelay
+#    delay: 3.0
+#  - type: EmitSoundOnActivate
+#    sound:
+#      path: /Audio/Voice/Talk/pai_exclaim.ogg
+#      params:
+#        volume: 2
+#  - type: EmitSoundOnUse
+#    sound:
+#      path: /Audio/Voice/Talk/pai_exclaim.ogg
+#      params:
+#        volume: 2
+#  - type: EmitSoundOnLand
+#    sound: &landCuddly2
+#      path: /Audio/Voice/Talk/pai_ask.ogg
+#  - type: EmitSoundOnCollide
+#    sound: *landCuddly2
+#  - type: MeleeWeapon
+#    soundHit:
+#      path: /Audio/Voice/Talk/pai_ask.ogg
+#      params:
+#        variation: 0.05
+#        volume: 4
+#
+#- type: entity
+#  parent: PlushieHuman
+#  id: PlushieFluffyVulpkanin
+#  name: Fluffy vulpkanin plushie
+#  description: This snow-white vulpkanin plushie is so soft and cuddly that you could squeeze it all day long! It has the right half of a matching tag.
+#  components:
+#  - type: Sprite
+#    sprite: _Floof/Objects/Fun/floof_plush.rsi
+#    state: fluffyvulp
+#  - type: UseDelay
+#    delay: 3.0
+#  - type: EmitSoundOnActivate
+#    sound:
+#      path: /Audio/_Floof/Voice/Reptilian/yip.ogg
+#      params:
+#        volume: 2
+#  - type: EmitSoundOnUse
+#    sound:
+#      path: /Audio/_Floof/Voice/Reptilian/yip.ogg
+#      params:
+#        volume: 2
+#  - type: EmitSoundOnLand
+#    sound: *yap
+#  - type: EmitSoundOnCollide
+#    sound: *yap
+#  - type: MeleeWeapon
+#    soundHit: *yap
+#
+#- type: entity
+#  parent: PlushieHuman
+#  id: PlushieSecurityTank
+#  name: Security tank Plushie
+#  description: It weighs a ton and smells like gunpowder.
+#  components:
+#  - type: Sprite
+#    sprite: _Floof/Objects/Fun/floof_plush.rsi
+#    state: tank
+#  - type: UseDelay
+#    delay: 3.0
+#  - type: EmitSoundOnActivate
+#    sound:
+#      path: /Audio/Effects/metal_break1.ogg
+#      params:
+#        variation: 0.2
+#        volume: 2
+#  - type: EmitSoundOnUse
+#    sound:
+#      path: /Audio/Effects/metal_break1.ogg
+#      params:
+#        variation: 0.2
+#        volume: 2
+#  - type: EmitSoundOnLand
+#    sound: &landTank
+#      path: /Audio/Effects/metal_thud2.ogg
+#  - type: EmitSoundOnCollide
+#    sound: *landTank
+#  - type: MeleeWeapon
+#    soundHit:
+#      path: /Audio/Effects/metal_thud2.ogg
+#      params:
+#        variation: 0.05
+#        volume: 4
+#  - type: MultiHandedItem
+#  - type: Edible
+#    edible: Drink
+#    destroyOnEmpty: false
+#    utensil: None
+#    solution: fleshlight
+#  - type: SolutionContainerManager
+#    solutions:
+#      fleshlight:
+#        maxVol: 10
+#  - type: SolutionTransfer
+#    transferAmount: 5
+#    maxTransferAmount: 10
+#    minTransferAmount: 1
+#    canChangeTransferAmount: true
+#  - type: UserInterface
+#    interfaces:
+#      enum.TransferAmountUiKey.Key:
+#        type: TransferAmountBoundUserInterface
+#  - type: Spillable
+#    solution: fleshlight
+#  - type: DrawableSolution
+#    solution: fleshlight
+#  - type: RefillableSolution
+#    solution: fleshlight
+#  - type: DrainableSolution
+#    solution: fleshlight
+#  - type: ExaminableSolution
+#    solution: fleshlight
+#  - type: Tag
+#    tags:
+#    - Fleshlight
+#
+#- type: entity
+#  parent: PlushieHuman
+#  id: PlushieHarmlessCaptain
+#  name: Harmless captain plushie
+#  description: Premium nukie bait - smells like sweetpeas in bloom.
+#  components:
+#  - type: Sprite
+#    sprite: _Floof/Objects/Fun/floof_plush.rsi
+#    state: harmless
+#  - type: UseDelay
+#    delay: 2.0
+#  - type: EmitSoundOnLand
+#    sound: &landHarmless
+#      path: /Audio/Machines/scan_finish.ogg
+#  - type: EmitSoundOnCollide
+#    sound: *landHarmless
+#  - type: MeleeWeapon
+#    soundHit:
+#      path: /Audio/Animals/fox8.ogg
+#      params:
+#        variation: 0.05
+#        volume: 4
+#  - type: EmitSoundOnActivate
+#    sound: &diskDrop
+#      path: /Audio/_EE/Items/Handling/disk_drop.ogg
+#      params:
+#        volume: 2
+#  - type: EmitSoundOnUse
+#    sound: *diskDrop
+#
+#- type: entity
+#  parent: BasePlushie
+#  id: MadScientistPlushie
+#  name: Mad Scientist Plushie
+#  description: Smells of oil and harsh chemicals.
+#  components:
+#  - type: Sprite
+#    sprite: _Floof/Objects/Fun/floof_plush.rsi
+#    state: madscientist
+#  - type: UseDelay
+#    delay: 3.0
+#  - type: EmitSoundOnActivate
+#    sound:
+#      path: /Audio/Machines/scan_finish.ogg
+#      params:
+#        volume: 2
+#  - type: EmitSoundOnUse
+#    sound:
+#      path: /Audio/Machines/scan_finish.ogg
+#      params:
+#        volume: 2
+#  - type: EmitSoundOnLand
+#    sound: &landScientist
+#      path: /Audio/Machines/scan_finish.ogg
+#  - type: EmitSoundOnCollide
+#    sound: *landScientist
+#  - type: MeleeWeapon
+#    soundHit:
+#      path: /Audio/Machines/scan_finish.ogg
+#      params:
+#        variation: 0.05
+#        volume: 4
+#
+#- type: entity
+#  parent: PlushieHuman
+#  id: PlushieBrashKitsune
+#  name: Brash kitsune plushie
+#  description: A soft plushie of a pink-haired kitsune. Even looking at it fills you with mischief and the urge to say snarky comments. Smells faintly of cigarette smoke, but it is flooded out by the aroma of lavender.
+#  components:
+#  - type: Sprite
+#    sprite: _Floof/Objects/Fun/floof_plush.rsi
+#    state: brash
+#  - type: UseDelay
+#    delay: 2.0
+#  - type: EmitSoundOnActivate
+#    sound: &reptYip
+#      path: /Audio/_Floof/Voice/Reptilian/yip.ogg
+#      params:
+#        volume: 2
+#  - type: EmitSoundOnUse
+#    sound: *reptYip
+#  - type: EmitSoundOnLand
+#    sound: &foxScream
+#      path: /Audio/_DV/Voice/Kitsune/fox_scream1.ogg
+#      params:
+#        variation: 0.05
+#  - type: EmitSoundOnCollide
+#    sound: *foxScream
+#  - type: MeleeWeapon
+#    soundHit: *foxScream
+#
+#- type: entity
+#  parent: BasePlushie
+#  id: SleepyHarpyPlushie
+#  name: Sleepy Harpy Plushie
+#  description: It conveys a sense of innate sleepiness. Its soundbox emits a faint snore.
+#  components:
+#  - type: Sprite
+#    sprite: _Floof/Objects/Fun/floof_plush.rsi
+#    state: sleepyharpy
+#  - type: UseDelay
+#    delay: 3.0
+#  - type: EmitSoundOnActivate
+#    sound:
+#      collection: HarpyBeeps
+#      params:
+#        volume: 2
+#  - type: EmitSoundOnUse
+#    sound:
+#      collection: HarpyBeeps
+#      params:
+#        volume: 2
+#  - type: EmitSoundOnLand
+#    sound: &caw
+#      path: /Audio/_DV/Voice/Harpy/caw1.ogg
+#      params:
+#        variation: 0.05
+#  - type: EmitSoundOnCollide
+#    sound: *caw
+#  - type: MeleeWeapon
+#    soundHit: *caw
+#
+#- type: entity
+#  parent: BasePlushie
+#  id: NotASpiderPlushie
+#  name: Not A Spider Plushie
+#  description: Everything but the flower crown is removable.
+#  components:
+#  - type: Sprite
+#    sprite: _Floof/Objects/Fun/floof_plush.rsi
+#    state: notaspider
+#  - type: UseDelay
+#    delay: 3.0
+#  - type: EmitSoundOnActivate
+#    sound: &hiss
+#      path: /Audio/Animals/snake_hiss.ogg
+#      params:
+#        variation: 0.05
+#  - type: EmitSoundOnUse
+#    sound: *hiss
+#  - type: EmitSoundOnLand
+#    sound: *hiss
+#  - type: MeleeWeapon
+#    soundHit: *hiss
+#
+#- type: entity
+#  parent: BasePlushie
+#  id: NTUnathiPlushie
+#  name: NT Unathi Plushie
+#  description: Comes with real paperwork!
+#  components:
+#  - type: Sprite
+#    sprite: _Floof/Objects/Fun/floof_plush.rsi
+#    state: ntunathi
+#  - type: UseDelay
+#    delay: 3.0
+#
+#- type: entity
+#  parent: BasePlushie
+#  id: HappyParamedicPlushie
+#  name: Happy Paramedic Plushie
+#  description: There's a tag on the back that reads, 'I love women'.
+#  components:
+#  - type: Sprite
+#    sprite: _Floof/Objects/Fun/floof_plush.rsi
+#    state: happyparamedic
+#  - type: UseDelay
+#    delay: 3.0
+#  - type: EmitSoundOnActivate
+#    sound: &vulpTalk
+#      path: /Audio/_DV/Voice/Talk/vulp.ogg
+#      params:
+#        variation: 0.05
+#  - type: EmitSoundOnUse
+#    sound: *vulpTalk
+#  - type: EmitSoundOnLand
+#    sound: *vulpTalk
+#  - type: MeleeWeapon
+#    soundHit: *vulpTalk
+#
+#- type: entity
+#  parent: BasePlushie
+#  id: BraveCaptainPlushie
+#  name: Brave Captain Plushie
+#  description: It's definitely not cowardly.
+#  components:
+#  - type: Sprite
+#    sprite: _Floof/Objects/Fun/floof_plush.rsi
+#    state: bravecaptain
+#  - type: UseDelay
+#    delay: 3.0
+#  - type: EmitSoundOnActivate
+#    sound:
+#      path: /Audio/Voice/Talk/speak_2.ogg
+#      params:
+#        volume: 2
+#  - type: EmitSoundOnUse
+#    sound:
+#      path: /Audio/Voice/Human/cry_female_1.ogg
+#      params:
+#        volume: 2
+#  - type: EmitSoundOnLand
+#    sound: &scream1
+#      path: /Audio/Voice/Human/femalescream_1.ogg
+#  - type: EmitSoundOnCollide
+#    sound: *scream1
+#  - type: MeleeWeapon
+#    soundHit:
+#      path: /Audio/Voice/Human/femalescream_3.ogg
+#      params:
+#        variation: 0.05
+#        volume: 4
+#
+#- type: entity
+#  parent: BasePlushie
+#  id: BlueCorpsmanShadekinPlushie #The temptation to make a dire dire docks refference is melting me btw
+#  name: Blue Corpsman Shadekin Plushie
+#  description: It depicts a sweet-hearted Shadekin in a corpsman's uniform. It's very fluffy.
+#  components:
+#  - type: Sprite
+#    sprite: _Floof/Objects/Fun/floof_plush.rsi
+#    state: bluecorpsmanshadekin
+#  - type: UseDelay
+#    delay: 3.0
+#
+#- type: entity
+#  parent: BasePlushie
+#  id: MedicalMothPlushie
+#  name: Medical Moth Plushie
+#  description: Smells like maple syrup.
+#  components:
+#  - type: Sprite
+#    sprite: _Floof/Objects/Fun/floof_plush.rsi
+#    state: medicalmoth
+#  - type: UseDelay
+#    delay: 3.0
+#  - type: EmitSoundOnActivate
+#    sound: &mothScream
+#      path: /Audio/Voice/Moth/moth_scream.ogg
+#      params:
+#        volume: -2
+#        variation: 0.05
+#  - type: EmitSoundOnUse
+#    sound: *mothScream
+#  - type: EmitSoundOnLand
+#    sound: *mothScream
+#  - type: EmitSoundOnCollide
+#    sound: *mothScream
+#  - type: MeleeWeapon
+#    soundHit: *mothScream
+#
+#- type: entity
+#  parent: PlushieMoth
+#  id: EngimothPlushie
+#  name: engimoth plushie
+#  description: It's blueberry scented! It also has a tag underneath a wing... "Do not bring this moth into visual contact with the supermatter!"
+#  components:
+#  - type: Sprite
+#    sprite: _Floof/Objects/Fun/engimoth.rsi
+#    state: icon
+#  - type: Clothing
+#    quickEquip: false
+#    sprite: _Floof/Objects/Fun/engimoth.rsi
+#    slots:
+#    - HEAD
+#
+#- type: entity
+#  parent: BasePlushie
+#  id: CheerfulQuadborgPlushie
+#  name: Cheerful Quadborg Plushie
+#  description: Bedside manner not included.
+#  components:
+#  - type: Sprite
+#    sprite: _Floof/Objects/Fun/floof_plush.rsi
+#    state: cheerfulquadborg
+#  - type: UseDelay
+#    delay: 3.0
+#  - type: EmitSoundOnActivate
+#    sound: &ipcWhirr
+#      path: /Audio/_EE/Voice/IPC/whirr3.ogg
+#      params:
+#        volume: -4
+#        variation: 0.05
+#  - type: EmitSoundOnUse
+#    sound: *ipcWhirr
+#  - type: EmitSoundOnLand
+#    sound: *ipcWhirr
+#  - type: MeleeWeapon
+#    soundHit: *ipcWhirr
+#
+#- type: entity
+#  parent: BasePlushie
+#  id: VampiricVulpkaninPlushie
+#  name: Vampiric Vulpkanin Plushie
+#  description: It looks so classy in its little suit.
+#  components:
+#  - type: Sprite
+#    sprite: _Floof/Objects/Fun/floof_plush.rsi
+#    state: vampiricvulpkanin
+#  - type: UseDelay
+#    delay: 3.0
+#  - type: EmitSoundOnActivate
+#    sound: &vulpBark
+#      collection: VulpkaninBarks
+#      params:
+#        variation: 0.05
+#        volume: -5
+#  - type: EmitSoundOnUse
+#    sound: *vulpBark
+#  - type: EmitSoundOnLand
+#    sound: *vulpBark
+#  - type: MeleeWeapon
+#    soundHit: *vulpBark
+#
+#- type: entity
+#  parent: BasePlushie
+#  id: KindDetectivePlushie
+#  name: Kind Detective Plushie
+#  description: It can't stop tipping its hat, and it is holding a pink bat!
+#  components:
+#  - type: Sprite
+#    sprite: _Floof/Objects/Fun/floof_plush.rsi
+#    state: kinddetective
+#  - type: UseDelay
+#    delay: 3.0
+#  - type: EmitSoundOnActivate
+#    sound: &bottleOpen
+#      path: /Audio/Items/bottle_open1.ogg
+#      params:
+#        variation: 0.05
+#        volume: -5
+#  - type: EmitSoundOnUse
+#    sound: *bottleOpen
+#  - type: EmitSoundOnLand
+#    sound: &glassBreak
+#      path: /Audio/Effects/glass_break1.ogg
+#      params:
+#        volume: -10
+#  - type: EmitSoundOnCollide
+#    sound: *glassBreak
+#  - type: MeleeWeapon
+#    soundHit: *bottleOpen
+#
+#- type: entity
+#  parent: BasePlushie
+#  id: MusicianRaccoonPlushie
+#  name: Musician Raccoon Plushie
+#  description: Smells like berries and vodka.
+#  components:
+#  - type: Sprite
+#    sprite: _Floof/Objects/Fun/floof_plush.rsi
+#    state: musicianraccoon
+#  - type: UseDelay
+#    delay: 3.0
+#  - type: EmitSoundOnActivate
+#    sound: &racoonChatter
+#      path: /Audio/Animals/raccoon_chatter.ogg
+#      params:
+#        variation: 0.05
+#  - type: EmitSoundOnUse
+#    sound: *racoonChatter
+#  - type: EmitSoundOnLand
+#    sound: *racoonChatter
+#  - type: EmitSoundOnCollide
+#    sound: *racoonChatter
+#  - type: MeleeWeapon
+#    soundHit: *racoonChatter
+#
+#- type: entity
+#  parent: BasePlushie
+#  id: GoblinPlushie
+#  name: Goblin Plushie
+#  description: Undoubtedly the scariest goblin around!
+#  components:
+#  - type: Sprite
+#    sprite: _Floof/Objects/Fun/floof_plush.rsi
+#    state: goblin
+#  - type: UseDelay
+#    delay: 3.0
+#  - type: EmitSoundOnActivate
+#    sound: *toySqueak
+#  - type: EmitSoundOnUse
+#    sound: *toySqueak
+#  - type: EmitSoundOnLand
+#    sound: *toySqueak
+#  - type: EmitSoundOnCollide
+#    sound: *toySqueak
+#  - type: MeleeWeapon
+#    soundHit: *toySqueak
+#
+#- type: entity
+#  parent: BasePlushie
+#  id: MutantPlushie
+#  name: Mutant Plushie
+#  description: It's fluffy and soft, but there's a bit of sand on it.
+#  components:
+#  - type: Sprite
+#    sprite: _Floof/Objects/Fun/floof_plush.rsi
+#    state: mutant
+#  - type: UseDelay
+#    delay: 3.0
+#  - type: EmitSoundOnActivate
+#    sound: *toySqueak
+#  - type: EmitSoundOnUse
+#    sound: *toySqueak
+#  - type: EmitSoundOnLand
+#    sound: *toySqueak
+#  - type: EmitSoundOnCollide
+#    sound: *toySqueak
+#  - type: MeleeWeapon
+#    soundHit: *toySqueak
+#
+#- type: entity
+#  parent: BasePlushie
+#  id: TwoTailedCommandPlushie
+#  name: Two-Tailed Command Plushie
+#  description: Fluffy and soft, you are getting this plushie, whether you like it or not!
+#  components:
+#  - type: Sprite
+#    sprite: _Floof/Objects/Fun/floof_plush.rsi
+#    state: twotailedcommand
+#  - type: UseDelay
+#    delay: 3.0
+#  - type: EmitSoundOnActivate
+#    sound: *toySqueak
+#  - type: EmitSoundOnUse
+#    sound: *toySqueak
+#  - type: EmitSoundOnLand
+#    sound: *toySqueak
+#  - type: EmitSoundOnCollide
+#    sound: *toySqueak
+#  - type: MeleeWeapon
+#    soundHit: *toySqueak
+#
+#- type: entity
+#  parent: BasePlushie
+#  id: PlushieDetectiveVulps
+#  name: Detective Vulps Plushie
+#  description: "FDP: Funny Drunk Puppy"
+#  components:
+#  - type: Sprite
+#    sprite: _Floof/Objects/Fun/floof_plush.rsi
+#    state: detectivevulps
+#  - type: EmitSoundOnUse
+#    sound: *yap
+#  - type: EmitSoundOnTrigger
+#    sound: *yap
+#  - type: EmitSoundOnActivate
+#    sound: *yap
+#  - type: MeleeWeapon
+#    soundHit:
+#      path: /Audio/Animals/fox_squeak.ogg
+#  - type: EmitSoundOnLand
+#    sound:
+#      path: /Audio/_Floof/Voice/Vulpkanin/gekker.ogg
+#      params:
+#        volume: -5
+#  - type: EmitSoundOnCollide
+#    sound: *yap
+#
+#- type: entity
+#  parent: BasePlushie
+#  id: PlushieJester #Weh!
+#  name: jester plushie
+#  description: A dubious little creature getting up to mischief.
+#  components:
+#  - type: Sprite
+#    sprite: _Floof/Objects/Fun/toys.rsi
+#    state: plushie_jester
+#
+#- type: entity
+#  parent: BasePlushie
+#  id: PlushieSlips
+#  name: janitor plushie
+#  description: The silent cleaner, the one that you dont hear say "Weh"!
+#  components:
+#  - type: Sprite
+#    sprite: _Floof/Objects/Fun/toys.rsi
+#    state: plushie_slips
+#  - type: EmitSoundOnUse
+#    sound: &slipsSound
+#      collection: ToySqueak
+#      params:
+#        volume: -100 # Effectively silent
+#  - type: EmitSoundOnLand
+#    sound: *slipsSound
+#  - type: EmitSoundOnCollide
+#    sound: *slipsSound
+#  - type: EmitSoundOnActivate
+#    sound: *slipsSound
+#  - type: MeleeWeapon
+#    soundHit: *slipsSound
+#  - type: Tag
+#    tags:
+#    - Soap
+#  - type: Slippery
+#    slipData:
+#      knockdownTime: 0.7
+#      launchForwardsMultiplier: 0.5
+#  - type: StepTrigger
+#    intersectRatio: 0.2
+#  - type: CollisionWake
+#    enabled: false
+#  - type: Physics
+#    bodyType: Dynamic
+#  - type: Fixtures
+#    fixtures:
+#      slips:
+#        shape: &slipFix
+#          !type:PhysShapeAabb
+#          bounds: "-0.4,-0.3,0.4,0.3"
+#        layer:
+#        - SlipLayer
+#        hard: false
+#      fix1:
+#        shape: *slipFix
+#        density: 10
+#        mask:
+#        - ItemMask
+#
+#- type: entity
+#  parent: PlushieHuman
+#  id: PlushieWizard
+#  name: Wizard plushie
+#  description: A Wizard Plushie with glowing Purple and Blue eyes, This one has a not-so-evil aura to it, smells like violets.
+#  components:
+#  - type: Sprite
+#    sprite: _Floof/Objects/Fun/floof_plush.rsi
+#    state: wizard
+#  - type: UseDelay
+#    delay: 2.0
+#  - type: EmitSoundOnActivate
+#    sound: &womanlaugh
+#      path: /Audio/Voice/Human/womanlaugh.ogg
+#      params:
+#        volume: 2
+#  - type: EmitSoundOnUse
+#    sound: *womanlaugh
+#  - type: EmitSoundOnLand
+#    sound: &cat_scream2
+#      path: /Audio/Nyanotrasen/Voice/Felinid/cat_scream2.ogg
+#      params:
+#        variation: 0.05
+#  - type: EmitSoundOnCollide
+#    sound: *cat_scream2
+#  - type: MeleeWeapon
+#    soundHit: *cat_scream2
+#
+#- type: entity
+#  parent: PlushieHuman
+#  id: PlushieGrumpyCmoKitty
+#  name: Grumpy CMO kitty plushie
+#  description: Feels soft, but looks so angry... and smells like vanilla?
+#  components:
+#  - type: Sprite
+#    sprite: _Floof/Objects/Fun/floof_plush.rsi
+#    state: grumpycmo
+#  - type: UseDelay
+#    delay: 2.0
+#  - type: EmitSoundOnActivate
+#    sound: &cat_meow2
+#      path: /Audio/Nyanotrasen/Voice/Felinid/cat_meow2.ogg
+#      params:
+#        volume: 2
+#  - type: EmitSoundOnUse
+#    sound: *cat_meow2
+#  - type: EmitSoundOnLand
+#    sound: &cat_hiss2
+#      path: /Audio/Nyanotrasen/Voice/Felinid/cat_hiss2.ogg
+#      params:
+#        variation: 0.05
+#  - type: EmitSoundOnCollide
+#    sound: *cat_hiss2
+#  - type: MeleeWeapon
+#    soundHit: *cat_hiss2
+#
+#- type: entity
+#  parent: PlushieHuman
+#  id: PlushieExpieMobster
+#  name: Expie mobster plushie
+#  description: The weight of this plushie’s gaze makes you want to hand over all of your money. Why does the moff have a crown? IS THAT A GU—”
+#  components:
+#  - type: Sprite
+#    sprite: _Floof/Objects/Fun/floof_plush.rsi
+#    state: mobster
+#  - type: UseDelay
+#    delay: 2.0
+#  - type: EmitSoundOnActivate
+#    sound: &ltrifle_cock
+#      path: /Audio/Weapons/Guns/Cock/ltrifle_cock.ogg
+#      params:
+#        volume: 2
+#  - type: EmitSoundOnUse
+#    sound: *ltrifle_cock
+#  - type: EmitSoundOnLand
+#    sound: &moth_chitter
+#      path: /Audio/_DV/Voice/Chitinid/moth_chitter.ogg
+#      params:
+#        variation: 0.05
+#  - type: EmitSoundOnCollide
+#    sound: *moth_chitter
+#  - type: MeleeWeapon
+#    soundHit: *moth_chitter
+#
+#- type: entity
+#  parent: PlushieHuman
+#  id: PlushieMailTech
+#  name: Mail tech plushie
+#  description: Cargo's strongest soldiers, for when Delivery Must Complete. #the text is a refrence and its intended to be like that
+#  components:
+#  - type: Sprite
+#    sprite: _Floof/Objects/Fun/floof_plush.rsi
+#    state: mailtech
+#  - type: UseDelay
+#    delay: 2.0
+#  - type: EmitSoundOnActivate
+#    sound: &skates
+#      path: /Audio/Items/Toys/skates.ogg
+#      params:
+#        volume: 2
+#  - type: EmitSoundOnUse
+#    sound: *skates
+#  - type: EmitSoundOnLand
+#    sound: &hit_kick
+#      path: /Audio/Effects/hit_kick.ogg
+#      params:
+#        variation: 0.05
+#  - type: EmitSoundOnCollide
+#    sound: *hit_kick
+#  - type: MeleeWeapon
+#    soundHit: *hit_kick
+#
+#- type: entity
+#  parent: PlushieExperiment
+#  id: PlushieFlick #yip!
+#  name: cybersun engineer plushie
+#  description: Each plushie is given its soul by pressing it to a supermatter sliver, if you listen closely you can hear yourself getting cancer in real-time!
+#  components:
+#  - type: Sprite
+#    sprite: _Floof/Objects/Fun/flickplushie.rsi
+#    state: icon
+#  - type: Item
+#    sprite: _Floof/Objects/Fun/flickplushie.rsi
+#    inhandVisuals:
+#      left:
+#      - state: inhand-left
+#        shader: shaded
+#      right:
+#      - state: inhand-right
+#        shader: shaded
+#    heldPrefix: plushielizard
+#  - type: Clothing
+#    clothingVisuals:
+#      head:
+#      - state: equipped-HELMET
+#        shader: shaded
+#    quickEquip: false
+#    sprite: Objects/Fun/toys.rsi
+#    equippedPrefix: flick
+#    slots:
+#    - HEAD
+#
+#- type: entity
+#  parent: PlushieHuman
+#  id: PlushieDevil
+#  name: Devil plushie
+#  description: A Devil Plushie of a hellish half-wolf with fire within it's fur. The crackling of flame can be heard around it. It's rather warm!
+#  components:
+#  - type: Sprite
+#    sprite: _Floof/Objects/Fun/floof_plush.rsi
+#    state: devil
+#  - type: UseDelay
+#    delay: 5
+#  - type: EmitSoundOnActivate
+#    sound: &howl
+#      path: /Audio/_DV/Voice/Vulpkanin/howl.ogg
+#      params:
+#        volume: 2
+#  - type: EmitSoundOnUse
+#    sound: *howl
+#  - type: EmitSoundOnLand
+#    sound: &dog_snarl1
+#      path: /Audio/Voice/Vulpkanin/dog_snarl1.ogg
+#      params:
+#        variation: 0.05
+#  - type: EmitSoundOnCollide
+#    sound: *dog_snarl1
+#  - type: MeleeWeapon
+#    soundHit: /Audio/_Floof/Voice/Vulpkanin/gekker.ogg
+#  - type: AmbientSound
+#    range: 2
+#    sound: &fireplace
+#      path: /Audio/Ambience/Objects/fireplace.ogg
+#      params:
+#        volume: -18
+#  - type: PointLight
+#    color: '#CD8014FF'
+#    radius: 1.8
+#    energy: 0.75
+#  - type: EmitSoundOnThrow
+#    sound: /Audio/_Floof/Voice/Vulpkanin/vulpscream2.ogg
+#  - type: EmitSoundOnSpawn
+#    positional: True
+#    sound: &devil_start
+#      path: /Audio/_Goobstation/Ambience/Antag/devil_start.ogg
+#      params:
+#        volume: 1
+#        maxDistance: 8
+#
+#- type: entity
+#  parent: PlushieHuman
+#  id: PlushieSatori
+#  name: Soft squishy satori plushie
+#  description: A plushie depicting a cuddly satori girl. The third eye tendril is painstakingly sewn on. This one is dressed in a dependable corpsman's outfit.
+#  components:
+#  - type: Sprite
+#    sprite: _Floof/Objects/Fun/floof_plush.rsi
+#    state: satori
+#  - type: UseDelay
+#    delay: 2.0
+#  - type: EmitSoundOnActivate
+#    sound: &toysqueak2
+#      path: /Audio/Items/Toys/toysqueak2.ogg
+#      params:
+#        volume: 2
+#  - type: EmitSoundOnUse
+#    sound: *toysqueak2
+#  - type: EmitSoundOnLand
+#    sound: &toysqueakB
+#      path: /Audio/Items/Toys/toysqueak2.ogg
+#      params:
+#        variation: 0.05
+#  - type: EmitSoundOnCollide
+#    sound: *toysqueakB
+#  - type: MeleeWeapon
+#    soundHit: *toysqueakB
+#
+#- type: entity
+#  parent: BasePlushie
+#  id: RedlizardPlushie
+#  name: red lizard plushie
+#  description: It's small, red, and adorable! Complete with small frills, and big black eyes.
+#  components:
+#  - type: Sprite
+#    sprite: _Floof/Objects/Fun/redlizardplushie.rsi
+#    state: icon
+#  - type: Clothing
+#    quickEquip: false
+#    sprite: _Floof/Objects/Fun/redlizardplushie.rsi
+#    slots:
+#    - HEAD
+#  - type: EmitSoundOnUse
+#    sound:
+#      path: /Audio/_Floof/Voice/Reptilian/yip.ogg
+#      params:
+#        volume: 1
+#  - type: EmitSoundOnLand
+#    sound: &landRL
+#      path: /Audio/Nyanotrasen/Voice/Felinid/cat_purr1.ogg
+#      params:
+#        volume: 2
+#        variation: 0.1
+#  - type: EmitSoundOnCollide
+#    sound: *landRL
+#  - type: EmitSoundOnActivate
+#    sound:
+#      path: /Audio/_Floof/Voice/Reptilian/yip.ogg
+#      params:
+#        volume: 1
+#  - type: MeleeWeapon
+#    soundHit:
+#      path: /Audio/Voice/Reptilian/reptilian_scream.ogg
+#      params:
+#        variation: 0.1
+#        volume: 4
+#
+#- type: entity
+#  parent: PlushieHuman
+#  id: PlushieNonjudgmentalDemon
+#  name: nonjudgmental demon plushie
+#  description: Unfortunately, this one can't handle your paperwork for you.
+#  components:
+#  - type: Sprite
+#    sprite: _Floof/Objects/Fun/floof_plush.rsi
+#    state: nonjudgmentaldemon
+#  - type: UseDelay
+#    delay: 4.5
+#  - type: EmitSoundOnActivate
+#    sound: &printer
+#      path: /Audio/Machines/printer.ogg
+#  - type: EmitSoundOnUse
+#    sound: *printer
+#  - type: EmitSoundOnLand
+#    sound: *printer
+#  - type: EmitSoundOnCollide
+#    sound: *printer
+#  - type: MeleeWeapon
+#    soundHit: *printer
+#
+#- type: entity
+#  parent: PlushieHuman
+#  id: PlushieItalian
+#  name: Italian plushie
+#  description: Fuggedaboutit...
+#  components:
+#  - type: Sprite
+#    sprite: _Floof/Objects/Fun/floof_plush.rsi
+#    state: italian
+#  - type: UseDelay
+#    delay: 2.0
+#  - type: EmitSoundOnActivate
+#    sound: &snap3
+#      path: /Audio/Effects/Emotes/snap3.ogg
+#      params:
+#        volume: 2
+#  - type: EmitSoundOnUse
+#    sound: *snap3
+#
+#- type: entity
+#  parent: PlushieHuman
+#  id: PlushieStationMom
+#  name: Station mom plushie
+#  description: An adorably cozy plushie of a Captain and three of her kits! The kits are attached to the plushie with magnets.
+#  components:
+#  - type: Sprite
+#    sprite: _Floof/Objects/Fun/floof_plush.rsi
+#    state: mom
+#  - type: UseDelay
+#    delay: 2.0
+#  - type: EmitSoundOnActivate
+#    sound: &yip
+#      path: /Audio/_Floof/Voice/Reptilian/yip.ogg
+#  - type: EmitSoundOnUse
+#    sound: *yip
+#  - type: EmitSoundOnLand
+#    sound: &fox_growl1
+#      path: /Audio/_DV/Voice/Kitsune/fox_growl1.ogg
+#  - type: EmitSoundOnCollide
+#    sound: *fox_growl1
+#  - type: MeleeWeapon
+#    soundHit: *fox_growl1
+#
+#- type: entity
+#  parent: PlushieHuman
+#  id: PlushieHgiRepresentative
+#  name: HGI representative plushie
+#  description: A warm plushie of a popular Kitsune girl. The Hestia Galactic logo is sewn on the front of her chest.
+#  components:
+#  - type: Sprite
+#    sprite: _Floof/Objects/Fun/floof_plush.rsi
+#    state: hgi
+#  - type: UseDelay
+#    delay: 2.0
+#  - type: EmitSoundOnActivate
+#    sound: &fox2
+#      path: /Audio/Animals/fox2.ogg
+#      params:
+#        volume: 2
+#  - type: EmitSoundOnUse
+#    sound: *fox2
+#  - type: EmitSoundOnLand
+#    sound: &fox13
+#      path: /Audio/Animals/fox13.ogg
+#      params:
+#        variation: 0.05
+#  - type: EmitSoundOnCollide
+#    sound: *fox13
+#  - type: MeleeWeapon
+#    soundHit: *fox13
+#
+#- type: entity
+#  parent: [BaseFleshlight, PlushieHuman]
+#  id: CJTajaranPlushie
+#  name: Chief Justice Tajaran Plushie
+#  description: She asks that this plushie be treated with the dignity and respect it deserves.
+#  components:
+#  - type: Sprite
+#    sprite: _Floof/Objects/Fun/floof_plush.rsi
+#    state: cjtajaran
+#  - type: UseDelay
+#    delay: 2.0
+#  - type: EmitSoundOnActivate
+#    sound: &cat_growl1
+#      path: /Audio/Nyanotrasen/Voice/Felinid/cat_growl1.ogg
+#      params:
+#        volume: 2
+#  - type: EmitSoundOnUse
+#    sound: *cat_growl1
+#  - type: EmitSoundOnLand
+#    sound: &cat_hiss1
+#      path: /Audio/Nyanotrasen/Voice/Felinid/cat_hiss1.ogg
+#      params:
+#        variation: 0.05
+#  - type: EmitSoundOnCollide
+#    sound: *cat_hiss1
+#  - type: MeleeWeapon
+#    soundHit: *cat_hiss1
+#
+#- type: entity
+#  parent: [BaseFleshlight, PlushieHuman]
+#  id: WhiteManPlushie
+#  name: White Man Plushie
+#  description: Meet Potential Man! This plushie reeks of tobacco. Deckard not included.
+#  components:
+#  - type: Sprite
+#    sprite: _Floof/Objects/Fun/floof_plush.rsi
+#    state: whiteman
+#  - type: UseDelay
+#    delay: 2.0
+#  - type: EmitSoundOnActivate
+#    sound: &zippo_open1
+#      path: /Audio/Items/Lighters/zippo_open.ogg
+#      params:
+#        volume: 1
+#  - type: EmitSoundOnUse
+#    sound: *zippo_open1
+#  - type: EmitSoundOnLand
+#    sound: &knocking
+#      path: /Audio/Effects/glass_knock.ogg
+#      params:
+#        volume: 1
+#  - type: EmitSoundOnCollide
+#    sound: *knocking
+#  - type: MeleeWeapon
+#    soundHit: *knocking
+#
+#- type: entity
+#  parent: [BaseFleshlight, PlushieExperiment]
+#  id: PlushieRescueFox
+#  name: Rescue Fox Plushie
+#  description: This plushie struggles to stand up straight but still wills itself to do so in order to sit nicely on your shelf. The pin atop the beret is both made of real silver and not removable. Yaps sourced from a real arctic fox!
+#  components:
+#  - type: Sprite
+#    sprite: _Floof/Objects/Fun/eusplushie.rsi
+#    state: icon
+#  - type: Item
+#    sprite: _Floof/Objects/Fun/eusplushie.rsi
+#    heldPrefix: plushielizard
+#  - type: EmitSoundOnActivate
+#    sound: *yap
+#  - type: EmitSoundOnUse
+#    sound: *yap
+#  - type: EmitSoundOnLand
+#    sound: &foxwhine1
+#      path: /Audio/Animals/fox1.ogg
+#      params:
+#        volume: 1
+#  - type: EmitSoundOnCollide
+#    sound: *foxwhine1
+#  - type: MeleeWeapon
+#    soundHit: *foxwhine1
+#
+#- type: entity
+#  parent: [BaseFleshlight, PlushieHuman]
+#  id: SleepyMGPlushie
+#  name: sleepy mystagogue plushie
+#  description: It's Moira! She's so lifelike that the psionic aura emanating off of this plushie is uncomfortable to be around. There's no tag on her. Who made this? Comes with a magnet in her left hand!
+#  components:
+#  - type: Sprite
+#    sprite: _Floof/Objects/Fun/floof_plush.rsi
+#    state: sleepymg
+#  - type: UseDelay
+#    delay: 2.0
+#  - type: EmitSoundOnActivate
+#    sound: &beep1
+#      path: /Audio/Effects/beep1.ogg
+#      params:
+#        volume: 2
+#  - type: EmitSoundOnUse
+#    sound: *beep1
+#  - type: EmitSoundOnLand
+#    sound: &robot-scream
+#      path: /Audio/_EE/Voice/IPC/robot-scream.ogg
+#  - type: EmitSoundOnCollide
+#    sound: *robot-scream
+#  - type: MeleeWeapon
+#    soundHit: *robot-scream
+#
+#- type: entity
+#  parent: [BaseFleshlight, PlushieHuman]
+#  id: AngryOfficerPlushie
+#  name: angry officer plushie
+#  description: Made by Ars Vincendi's marketing department, this plushie whirrs just like the real thing. Watch out for the teeth, though! Comes with a magnet in her right hand.
+#  components:
+#  - type: Sprite
+#    sprite: _Floof/Objects/Fun/floof_plush.rsi
+#    state: angryofficer
+#  - type: UseDelay
+#    delay: 2.0
+#  - type: EmitSoundOnActivate
+#    sound: &whirr1
+#      path: /Audio/_EE/Voice/IPC/whirr1.ogg
+#      params:
+#        volume: 3
+#  - type: EmitSoundOnUse
+#    sound: *whirr1
+#  - type: EmitSoundOnLand
+#    sound: *robot-scream
+#  - type: EmitSoundOnCollide
+#    sound: *robot-scream
+#  - type: MeleeWeapon
+#    soundHit: *robot-scream
+#
+#- type: entity
+#  parent: [BaseFleshlight, PlushieHuman, Dropper]
+#  id: BubblyNursePlushie
+#  name: bubbly nurse plushie
+#  description: A plushie depicting a boiling orange slime in a nurse outfit. It always seems to fall over no matter how you prop it up. It rumbles slightly when you squeeze it.
+#  components:
+#  - type: Sprite
+#    sprite: _Floof/Objects/Fun/bubblynurse.rsi
+#    layers:
+#    - state: icon
+#    - state: icon1
+#      map: ["enum.SolutionContainerLayers.Fill"]
+#      visibile: false
+#  - type: SolutionContainerVisuals
+#    maxFillLevels: 1
+#    fillBaseName: icon
+#    inHandsMaxFillLevels: 1
+#    inHandsFillBaseName: -fill-
+#  - type: UseDelay
+#    delay: 1.0
+#  - type: EmitSoundOnActivate
+#    sound: *slimeLaugh
+#  - type: EmitSoundOnUse
+#    sound: &slimeBubble
+#      path: /Audio/_Floof/Voice/Slime/s_bubble.ogg
+#  - type: EmitSoundOnLand
+#    sound: &fallTired
+#      path: /Audio/Effects/bodyfall4.ogg
+#  - type: EmitSoundOnCollide
+#    sound: &slimeScreamF
+#      path: /Audio/_Floof/Voice/Slime/slime_scream_f1.ogg
+#  - type: MeleeWeapon
+#    soundHit: *slimeSquish
+#  - type: SolutionContainerManager
+#    solutions:
+#      injector:
+#        maxVol: 5
+#      fleshlight:
+#        maxVol: 10
+#  - type: Edible
+#    edible: Drink
+#    destroyOnEmpty: false
+#    utensil: None
+#    solution: fleshlight
+#    useSound:
+#      collection: Bubbles
+#  - type: Item
+#    sprite: _Floof/Objects/Fun/bubblynurse.rsi
+#    size: Tiny
+#  - type: Clothing
+#    quickEquip: false
+#    sprite: _Floof/Objects/Fun/bubblynurse.rsi
+#    slots:
+#    - HEAD
+#
+#
+#
+#- type: entity
+#  parent: [BasePlushie, BaseFleshlight]
+#  id: StoicPsionicPlushie
+#  name: Stoic psionic plushie
+#  description: A plushie resembling a mute telepath. The ears are bobbleheads, and there's fake telekinetic hands made out of lace strips that dangle from it like tassels.
+#  components:
+#  - type: Sprite
+#    sprite: _Floof/Objects/Fun/twoplushie.rsi
+#    layers:
+#    - state: icon
+#  - type: UseDelay
+#    delay: 2.0
+#  - type: EmitSoundOnActivate
+#    sound: &toysqueak3
+#      path: /Audio/Items/Toys/toysqueak2.ogg
+#      params:
+#        volume: 1.6
+#        variation: 0.08
+#  - type: EmitSoundOnUse
+#    sound:
+#      path: /Audio/Items/Toys/toysqueak1.ogg
+#      params:
+#        volume: 1
+#        variation: 0.08
+#  - type: EmitSoundOnLand
+#    sound: &toysqueakC
+#      path: /Audio/Items/Toys/toysqueak2.ogg
+#      params:
+#        volume: 1.6
+#        variation: 0.08
+#  - type: EmitSoundOnCollide
+#    sound: *toysqueakC
+#  - type: MeleeWeapon
+#    soundHit: *toysqueakC
+#  - type: PointLight
+#    color: '#E1BAFFFF'
+#    radius: 1.8
+#    energy: 0.75
+#  - type: SolutionContainerManager
+#    solutions:
+#      fleshlight:
+#        maxVol: 30
+#  - type: Edible
+#    edible: Drink
+#    destroyOnEmpty: false
+#    utensil: None
+#    solution: fleshlight
+#  - type: SolutionTransfer
+#    transferAmount: 5
+#    maxTransferAmount: 10
+#    minTransferAmount: 1
+#    canChangeTransferAmount: true
+#  - type: UserInterface
+#    interfaces:
+#      enum.TransferAmountUiKey.Key:
+#        type: TransferAmountBoundUserInterface
+#  - type: Spillable
+#    solution: fleshlight
+#  - type: DrawableSolution
+#    solution: fleshlight
+#  - type: RefillableSolution
+#    solution: fleshlight
+#  - type: DrainableSolution
+#    solution: fleshlight
+#  - type: ExaminableSolution
+#    solution: fleshlight
+#  - type: Tag
+#    tags:
+#    - Fleshlight
+#  - type: Item
+#    sprite: _Floof/Objects/Fun/twoplushie.rsi
+#    size: Tiny
+#  - type: Clothing
+#    quickEquip: false
+#    sprite: _Floof/Objects/Fun/twoplushie.rsi
+#    slots:
+#    - HEAD
+#
+#- type: entity
+#  parent: PlushieHuman
+#  id: MoodyChemistPlushie
+#  name: moody chemist plushie
+#  description: You get a feeling that this plush doesn't want you holding it. If you address it calmly, you might just hear back a "greetings". The antennae and wings are made of a soft faux fur.
+#  components:
+#  - type: Sprite
+#    sprite: _Floof/Objects/Fun/moodychemist.rsi
+#    state: icon
+#  - type: UseDelay
+#    delay: 1.0
+#  - type: Item
+#    sprite: _Floof/Objects/Fun/moodychemist.rsi
+#    inhandVisuals:
+#      left:
+#      - state: inhand-left
+#        shader: shaded
+#      right:
+#      - state: inhand-right
+#        shader: shaded
+#    heldPrefix: plushielizard
+#  - type: EmitSoundOnActivate
+#    sound: &mothSigh
+#      path: /Audio/_Starlight/Voice/Moth/moth_sigh.ogg
+#  - type: EmitSoundOnUse
+#    sound: *mothSigh
+#  - type: EmitSoundOnLand
+#    sound: *mothScream
+#  - type: EmitSoundOnCollide
+#    sound: *mothScream
+#  - type: MeleeWeapon
+#    soundHit: &mothExclaim
+#      path: /Audio/_Starlight/Voice/Moth/moth_exclaim.ogg
+#  - type: Clothing
+#    clothingVisuals:
+#      head:
+#      - state: equipped-HELMET
+#        shader: shaded
+#    quickEquip: false
+#    sprite: Objects/Fun/toys.rsi
+#    slots:
+#    - HEAD
+#

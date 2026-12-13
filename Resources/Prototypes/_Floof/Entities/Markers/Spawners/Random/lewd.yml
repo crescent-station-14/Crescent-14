@@ -1,95 +1,95 @@
-﻿- type: entity
-  name: Lewd Loot Spawner
-  suffix: All
-  id: LewdLootSpawnerAll
-  parent: MarkerBase
-  components:
-  - type: Sprite
-    layers:
-    - state: red
-    - sprite: _Floof/Objects/Fun/Lewd/Toys/Dildos/dildo_human.rsi
-      state: icon
-  - type: EntityTableSpawner
-    table: !type:NestedSelector
-      tableId: LewdMaintLoot
-      offset: 0.2
-
-- type: entity
-  name: Lewd Loot Spawner
-  suffix: Toys
-  id: LewdLootSpawnerToys
-  parent: MarkerBase
-  components:
-  - type: Sprite
-    layers:
-    - state: red
-    - sprite: _Floof/Objects/Fun/Lewd/Toys/Fleshlights/fleshlight_pink.rsi
-      state: icon
-  - type: EntityTableSpawner
-    table: !type:NestedSelector
-      tableId: LewdLootToys
-      offset: 0.2
-
-- type: entity
-  name: Lewd Loot Spawner
-  suffix: Kinky
-  id: LewdLootSpawnerKinky
-  parent: MarkerBase
-  components:
-  - type: Sprite
-    layers:
-    - state: red
-    - sprite: _Floof/Objects/Fun/Lewd/Weapons/crotch_pink.rsi
-      state: icon
-  - type: EntityTableSpawner
-    table: !type:NestedSelector
-      tableId: LewdLootKinky
-      offset: 0.2
-
-- type: entityTable
-  id: LewdMaintLoot
-  table: !type:GroupSelector
-    children:
-    - !type:NestedSelector
-      tableId: LewdVibes
-      weight: 10
-    - !type:NestedSelector
-      tableId: LewdFleshlights
-      weight: 10
-    - !type:NestedSelector
-      tableId: LewdDildos
-      weight: 10
-    - !type:NestedSelector
-      tableId: LewdImpactPlay
-      weight: 5
-    - !type:NestedSelector
-      tableId: LewdKinkClothing
-      weight: 10
-    - !type:NestedSelector
-      tableId: LewdKinkTools
-      weight: 5
-
-- type: entityTable
-  id: LewdLootToys
-  table: !type:GroupSelector
-    children:
-    - !type:NestedSelector
-      tableId: LewdVibes
-    - !type:NestedSelector
-      tableId: LewdFleshlights
-    - !type:NestedSelector
-      tableId: LewdDildos
-
-- type: entityTable
-  id: LewdLootKinky
-  table: !type:GroupSelector
-    children:
-    - !type:NestedSelector
-      tableId: LewdImpactPlay
-    - !type:NestedSelector
-      tableId: LewdKinkClothing
-    - !type:NestedSelector
-      tableId: LewdKinkTools
+﻿#- type: entity
+#  name: Lewd Loot Spawner
+#  suffix: All
+#  id: LewdLootSpawnerAll
+#  parent: MarkerBase
+#  components:
+#  - type: Sprite
+#    layers:
+#    - state: red
+#    - sprite: _Floof/Objects/Fun/Lewd/Toys/Dildos/dildo_human.rsi
+#      state: icon
+#  - type: EntityTableSpawner
+#    table: !type:NestedSelector
+#      tableId: LewdMaintLoot
+#      offset: 0.2
+#
+#- type: entity
+#  name: Lewd Loot Spawner
+#  suffix: Toys
+#  id: LewdLootSpawnerToys
+#  parent: MarkerBase
+#  components:
+#  - type: Sprite
+#    layers:
+#    - state: red
+#    - sprite: _Floof/Objects/Fun/Lewd/Toys/Fleshlights/fleshlight_pink.rsi
+#      state: icon
+#  - type: EntityTableSpawner
+#    table: !type:NestedSelector
+#      tableId: LewdLootToys
+#      offset: 0.2
+#
+#- type: entity
+#  name: Lewd Loot Spawner
+#  suffix: Kinky
+#  id: LewdLootSpawnerKinky
+#  parent: MarkerBase
+#  components:
+#  - type: Sprite
+#    layers:
+#    - state: red
+#    - sprite: _Floof/Objects/Fun/Lewd/Weapons/crotch_pink.rsi
+#      state: icon
+#  - type: EntityTableSpawner
+#    table: !type:NestedSelector
+#      tableId: LewdLootKinky
+#      offset: 0.2
+#
+#- type: entityTable
+#  id: LewdMaintLoot
+#  table: !type:GroupSelector
+#    children:
+#    - !type:NestedSelector
+#      tableId: LewdVibes
+#      weight: 10
+#    - !type:NestedSelector
+#      tableId: LewdFleshlights
+#      weight: 10
+#    - !type:NestedSelector
+#      tableId: LewdDildos
+#      weight: 10
+#    - !type:NestedSelector
+#      tableId: LewdImpactPlay
+#      weight: 5
+#    - !type:NestedSelector
+#      tableId: LewdKinkClothing
+#      weight: 10
+#    - !type:NestedSelector
+#      tableId: LewdKinkTools
+#      weight: 5
+#
+#- type: entityTable
+#  id: LewdLootToys
+#  table: !type:GroupSelector
+#    children:
+#    - !type:NestedSelector
+#      tableId: LewdVibes
+#    - !type:NestedSelector
+#      tableId: LewdFleshlights
+#    - !type:NestedSelector
+#      tableId: LewdDildos
+#
+#- type: entityTable
+#  id: LewdLootKinky
+#  table: !type:GroupSelector
+#    children:
+#    - !type:NestedSelector
+#      tableId: LewdImpactPlay
+#    - !type:NestedSelector
+#      tableId: LewdKinkClothing
+#    - !type:NestedSelector
+#      tableId: LewdKinkTools
 
 - type: entityTable
   id: LewdVibes

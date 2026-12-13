@@ -13,20 +13,20 @@
     table: !type:NestedSelector
       tableId: RandomGenericPlushieTable
 
-- type: entity
-  parent: MarkerBase
-  id: PlushieSpawnerRandomPersonal
-  name: personal plushie spawner
-  description: Spawns a random personal plushie. These plushies are attributed to particular members of the community.
-  components:
-  - type: Sprite
-    layers:
-    - state: green
-    - sprite: _Floof/Objects/Fun/floof_plush.rsi
-      state: ertfox
-  - type: EntityTableSpawner
-    table: !type:NestedSelector
-      tableId: RandomPersonalPlushieTable
+#- type: entity
+#  parent: MarkerBase
+#  id: PlushieSpawnerRandomPersonal
+#  name: personal plushie spawner
+#  description: Spawns a random personal plushie. These plushies are attributed to particular members of the community.
+#  components:
+#  - type: Sprite
+#    layers:
+#    - state: green
+#    - sprite: _Floof/Objects/Fun/floof_plush.rsi
+#      state: ertfox
+#  - type: EntityTableSpawner
+#    table: !type:NestedSelector
+#      tableId: RandomPersonalPlushieTable
 
 - type: entity
   parent: MarkerBase

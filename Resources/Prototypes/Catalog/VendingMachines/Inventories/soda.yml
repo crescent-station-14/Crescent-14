@@ -9,8 +9,8 @@
     DrinkLemonLimeCan: 6
     DrinkLemonLimeCranberryCan: 6
     DrinkFourteenLokoCan: 6
-    DrinkNNNCan: 6 #Floofstation
-    DrinkBoykisserEnergy: 6 #Floofstation
+   # DrinkNNNCan: 6 #Floofstation  #CS14 -- Removed as matter of taste
+   # DrinkBoykisserEnergy: 6 #Floofstation
     DrinkCanShrimpSoda: 6 # Euphoria
   contrabandInventory:
     DrinkColaBottleFull: 3

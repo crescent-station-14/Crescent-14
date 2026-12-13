@@ -58,31 +58,31 @@
   products:
     BandE: 3
 
-- type: reaction
-  id: BethanysCumLust
-  requiredMixerCategories:
-  - Shake
-  reactants:
-    Cum:
-      amount: 4
-    Pomelustine:
-      amount: 3
-    NikkosNaughtyNectar:
-      amount: 4
-  products:
-    BethanysCumLust: 11
-
-- type: reaction
-  id: BethanysSluttyCumLust
-  requiredMixerCategories:
-  - Shake
-  reactants:
-    BethanysCumLust:
-      amount: 11
-    Philterex:
-      amount: 3
-  products:
-    BethanysSluttyCumLust: 14
+#- type: reaction  #CS14 -- Removed as matter of taste
+#  id: BethanysCumLust
+#  requiredMixerCategories:
+#  - Shake
+#  reactants:
+#    Cum:
+#      amount: 4
+#    Pomelustine:
+#      amount: 3
+#    NikkosNaughtyNectar:
+#      amount: 4
+#  products:
+#    BethanysCumLust: 11
+#
+#- type: reaction
+#  id: BethanysSluttyCumLust
+#  requiredMixerCategories:
+#  - Shake
+#  reactants:
+#    BethanysCumLust:
+#      amount: 11
+#    Philterex:
+#      amount: 3
+#  products:
+#    BethanysSluttyCumLust: 14
 
 - type: reaction
   id: BlueBaller

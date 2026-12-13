@@ -127493,13 +127493,13 @@ entities:
     - type: Transform
       pos: 27.437817,6.556802
       parent: 82
-- proto: PlushieAvianMysta
-  entities:
-  - uid: 26163
-    components:
-    - type: Transform
-      pos: 28.5,84.5
-      parent: 82
+#- proto: PlushieAvianMysta
+#  entities:
+#  - uid: 26163
+#    components:
+#    - type: Transform
+#      pos: 28.5,84.5
+#      parent: 82
 - proto: PlushieDiona
   entities:
   - uid: 8247

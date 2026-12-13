@@ -143894,16 +143894,16 @@ entities:
     - type: Physics
       angularDamping: 0
       linearDamping: 0
-- proto: PlushieAvianMysta
-  entities:
-  - uid: 744
-    components:
-    - type: Transform
-      pos: 16.37675,-68.29586
-      parent: 6747
-    - type: Physics
-      angularDamping: 0
-      linearDamping: 0
+#- proto: PlushieAvianMysta
+#  entities:
+#  - uid: 744
+#    components:
+#    - type: Transform
+#      pos: 16.37675,-68.29586
+#      parent: 6747
+#    - type: Physics
+#      angularDamping: 0
+#      linearDamping: 0
 - proto: PlushieBee
   entities:
   - uid: 29580
@@ -143921,13 +143921,13 @@ entities:
     - type: Transform
       pos: 45.48099,-23.060726
       parent: 6747
-- proto: PlushieHos
-  entities:
-  - uid: 10713
-    components:
-    - type: Transform
-      pos: 18.621616,-76.51594
-      parent: 6747
+#- proto: PlushieHos
+#  entities:
+#  - uid: 10713
+#    components:
+#    - type: Transform
+#      pos: 18.621616,-76.51594
+#      parent: 6747
 - proto: PlushieHuman
   entities:
   - uid: 17355

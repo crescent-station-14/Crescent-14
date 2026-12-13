@@ -8,8 +8,8 @@
     DrinkIcedTeaCan: 4
     DrinkSolDryCan: 4
     DrinkFourteenLokoCan: 4
-    DrinkNNNCan: 4 #Floofstation
-    DrinkBoykisserEnergy: 4 #Floofstation
+  #  DrinkNNNCan: 4 #Floofstation  #CS14 -- Removed as matter of taste
+  #  DrinkBoykisserEnergy: 4 #Floofstation
   contrabandInventory:
     DrinkSpaceMountainWindBottleFull: 3
     DrinkSpaceUpBottleFull: 3

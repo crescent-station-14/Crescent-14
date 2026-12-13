@@ -199,12 +199,12 @@
     - PlushieFeroxi
   groupBy: "Plushies"
 
-- type: loadout
-  id: PlushieFluffyVulpkanin
-  storage:
-    back:
-    - PlushieFluffyVulpkanin
-  groupBy: "Plushies"
+#- type: loadout
+#  id: PlushieFluffyVulpkanin
+#  storage:
+#    back:
+#    - PlushieFluffyVulpkanin
+#  groupBy: "Plushies"
 
 - type: loadout
   id: PlushieHarpy
@@ -269,12 +269,12 @@
     - PlushieShadekinAlt
   groupBy: "Plushies"
 
-- type: loadout
-  id: PlushieSillyResomi
-  storage:
-    back:
-    - PlushieSillyResomi
-  groupBy: "Plushies"
+#- type: loadout #Cs14 - No personal plushies
+#  id: PlushieSillyResomi
+#  storage:
+#    back:
+#    - PlushieSillyResomi
+#  groupBy: "Plushies"
 
 - type: loadout
   id: PlushieVox

@@ -102808,20 +102808,20 @@ entities:
     - type: Transform
       pos: 43.5,20.5
       parent: 2
-- proto: PlushieEldritchCaptain
-  entities:
-  - uid: 21355
-    components:
-    - type: Transform
-      pos: 4.5430164,37.450558
-      parent: 2
-- proto: PlushieGrumpyQuartermaster
-  entities:
-  - uid: 21354
-    components:
-    - type: Transform
-      pos: 24.453491,-35.532112
-      parent: 2
+#- proto: PlushieEldritchCaptain
+#  entities:
+#  - uid: 21355
+#    components:
+#    - type: Transform
+#      pos: 4.5430164,37.450558
+#      parent: 2
+#- proto: PlushieGrumpyQuartermaster
+#  entities:
+#  - uid: 21354
+#    components:
+#    - type: Transform
+#      pos: 24.453491,-35.532112
+#      parent: 2
 - proto: PlushieHuman
   entities:
   - uid: 19113
@@ -102869,18 +102869,18 @@ entities:
     - type: Transform
       pos: 28.51114,14.444282
       parent: 2
-- proto: PlushieSlimeBartender
-  entities:
-  - uid: 21356
-    components:
-    - type: Transform
-      pos: 1.4199672,-12.547188
-      parent: 2
-  - uid: 8510
-    components:
-    - type: Transform
-      pos: -57.487587,4.489479
-      parent: 2
+#- proto: PlushieSlimeBartender
+#  entities:
+#  - uid: 21356
+#    components:
+#    - type: Transform
+#      pos: 1.4199672,-12.547188
+#      parent: 2
+#  - uid: 8510
+#    components:
+#    - type: Transform
+#      pos: -57.487587,4.489479
+#      parent: 2
 - proto: PlushieSpaceLizard
   entities:
   - uid: 12482
