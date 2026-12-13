@@ -47,8 +47,8 @@ using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 using Robust.Shared.Replays;
 using Robust.Shared.Utility;
-using Content.Shared._DV.Chat;
-using Content.Shared._DV.NodeCrawl; // DeltaV - chat enhancements
+using Content.Shared._DV.Chat; // DeltaV - chat enhancements
+using Content.Shared._DV.NodeCrawl; // Crescent14 | check for node crawlers
 
 namespace Content.Server.Chat.Systems;
 
@@ -1059,16 +1059,18 @@ public sealed partial class ChatSystem : SharedChatSystem
             var isVisible = observer || (inRange && _examineSystem.InRangeUnOccluded(source, playerEntity, voiceGetRange));
             // Floofstation edit end
 
+            // Crescent14 edit start | consent protections against vent crawling voyeurs.
             var isVentCrawler = nodeCrawler.HasComponent(playerEntity);
             if(isVentCrawler)
             {
                 TryComp<NodeCrawlerComponent>(playerEntity, out var nodeCrawlerComp);
-                if (nodeCrawlerComp?.Mover is not null)
+                if (nodeCrawlerComp?.Mover is not null) // check that there is a mover value, meaning that the entity is currently crawling through nodes.
                 {
                     recipients.Add(player, new ICChatRecipientData(distance, true, Subtle: false, InLOS: isVisible));
                     continue;
                 }
             }
+            // Crescent 14 edit end
 
             // even if they are a ghost hearer, in some situations we still need the range
             if (distance < voiceGetRange && !observer)
