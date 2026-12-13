@@ -47,8 +47,8 @@ using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 using Robust.Shared.Replays;
 using Robust.Shared.Utility;
-using Content.Shared._DV.Chat;
-using Content.Shared._DV.NodeCrawl; // DeltaV - chat enhancements
+using Content.Shared._DV.Chat; // DeltaV - chat enhancements
+using Content.Shared._DV.NodeCrawl; // Crescent14 | check for node crawlers
 
 namespace Content.Server.Chat.Systems;
 
