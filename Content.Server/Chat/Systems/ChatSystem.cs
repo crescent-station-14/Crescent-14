@@ -559,6 +559,8 @@ public sealed partial class ChatSystem : SharedChatSystem
         //     ("message", FormattedMessage.EscapeText(obfuscatedMessage)));
 
 
+        var nodeCrawler = GetEntityQuery<NodeCrawlerComponent>(); // Crescent14 - consent protection
+
         foreach (var (session, data) in GetRecipients(source, WhisperMuffledRange))
         {
             EntityUid listener;
@@ -566,6 +568,22 @@ public sealed partial class ChatSystem : SharedChatSystem
             if (session.AttachedEntity is not { Valid: true } playerEntity)
                 continue;
             listener = session.AttachedEntity.Value;
+
+            // Crescent14 | consent protections against vent crawling eavesdroppers.
+            var isVentCrawler = nodeCrawler.HasComponent(listener);
+            if(isVentCrawler)
+            {
+                TryComp<NodeCrawlerComponent>(listener, out var nodeCrawlerComp);
+                if (nodeCrawlerComp?.Mover is not null) // check that there is a mover value, meaning that the entity is currently crawling through nodes.
+                {
+                    continue;
+                }
+            }
+
+            if (HasComp<GhostHearingComponent>(listener)) // Crescent 14 - Ghosts just shouldn't hear whispers
+            {
+                continue;
+            }
 
             if (MessageRangeCheck(session, data, range) != MessageRangeCheckResult.Full)
                 continue; // Won't get logged to chat, and ghosts are too far away to see the pop-up, so we just won't send it to them.
