@@ -31,6 +31,9 @@
     steps: 3
     zeroVisible: false
   - type: Appearance
+  - type: Tag
+    tags:
+    - CartridgeBox
 
 # Boxes
 - type: entity

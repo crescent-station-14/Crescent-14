@@ -51,6 +51,17 @@
   - type: ItemBorgModule
     hands:
     - item: HoloprojectorSecurity
+    - item: MagazinePistol
+      hand:
+        emptyRepresentative: MagazinePistol
+        emptyLabel: borg-slot-magazine-empty
+        whitelist:
+          tags:
+          - MagazinePistol
+          - CartridgePistol
+          - CartridgeBox
+          - MagazinePistolHighCapacity
+    - item: WeaponPistolMk58 #Crescent Station 14 | Give SecBorgs actual use at round start
     - item: Crowbar # Euphoria
     - item: SecurityWhistle
     - item: FlashlightSecliteRecharging
