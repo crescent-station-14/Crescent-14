@@ -32,6 +32,7 @@
     # Floof section end
     # Starlight addition
     - Shadekin
+    - Fairy # Aurora
 
 - type: guideEntry
   id: Arachnid
@@ -84,3 +85,8 @@
   name: species-name-tajaran
   text: "/ServerInfo/_Floof/Guidebook/Mobs/Tajaran.xml"
 # End Euphoria additions
+
+- type: guideEntry # Aurora
+  id: Fairy
+  name: species-name-fairy
+  text: "/ServerInfo/Guidebook/Mobs/_AS/Fairy.xml"

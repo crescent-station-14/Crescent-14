@@ -1,0 +1,14 @@
+- type: entity
+  parent: BaseAction
+  id: ActionFairyLight
+  name: Adjust fairy light
+  description: Change the color, radius, and brightness of your light
+  components:
+  - type: Action
+    autoPopulate: false
+    raiseOnUser: true
+    icon:
+      sprite: _AS/Actions/fairylight.rsi
+      state: fairyaction
+  - type: InstantAction
+    event: !type:FairyLightOpenActionEvent

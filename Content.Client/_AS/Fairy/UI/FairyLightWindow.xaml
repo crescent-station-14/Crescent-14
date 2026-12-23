@@ -1,0 +1,10 @@
+<DefaultWindow xmlns="https://spacestation14.io" Title="{Loc 'fairy-light-window-title'}" SetSize="440 350" MinSize="440 350">
+  <BoxContainer Orientation="Vertical" Margin="8">
+    <Label Text="{Loc 'fairy-light-color'}" />
+    <ColorSelectorSliders Name="ColorPicker" IsAlphaVisible="False" />
+    <Label Name="RadiusLabel" Margin="0 8 0 0" />
+    <Slider Name="RadiusSlider" MinValue="1" MaxValue="2" HorizontalExpand="True" />
+    <Label Name="EnergyLabel" Margin="0 8 0 0" />
+    <Slider Name="EnergySlider" MinValue="0" MaxValue="10" HorizontalExpand="True" />
+  </BoxContainer>
+</DefaultWindow>

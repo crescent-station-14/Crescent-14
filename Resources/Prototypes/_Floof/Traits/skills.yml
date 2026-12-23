@@ -33,6 +33,7 @@
       - Resomi
       - Kitsune
       - Rodentia
+      - Fairy # CS-14
   - !type:TraitDependencyCondition # Floof
     conflicts:
       - Tiny # PseudoItem issues
@@ -60,6 +61,7 @@
     invert: true
     species:
     - Oni # Incompatible cause of damage changes to Oni
+    - Fairy # CS-14: Fairies have a specific size
   - !type:HasCompCondition
     component: BorgChassis
     invert: true
