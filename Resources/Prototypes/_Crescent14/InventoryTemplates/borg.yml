@@ -1,0 +1,174 @@
+﻿- type: inventoryTemplate
+  id: borgQuadModHull
+  slots:
+  - name: head
+    slotTexture: head
+    slotFlags: HEAD
+    uiWindowPos: 1,0
+    strippingWindowPos: 0,0
+    displayName: Head
+    offset: 0.015625, -0.1875
+  - name: outerClothing
+    slotTexture: uniform
+    slotFlags: OUTERCLOTHING
+    stripTime: 6
+    uiWindowPos: 0,1
+    strippingWindowPos: 0,2
+    displayName: Hull
+    whitelist:
+      tags:
+      - BorgHullMod
+
+- type: inventoryTemplate
+  id: BorgQuadHullSec
+  slots:
+  - name: head
+    slotTexture: head
+    slotFlags: HEAD
+    uiWindowPos: 1,0
+    strippingWindowPos: 0,0
+    displayName: Head
+    offset: 0.015625, -0.1875
+  - name: outerClothing
+    slotTexture: uniform
+    slotFlags: OUTERCLOTHING
+    stripTime: 6
+    uiWindowPos: 0,1
+    strippingWindowPos: 0,2
+    displayName: Suit
+    whitelist:
+      tags:
+      - BorgHullModSec
+      - BorgHullMod
+
+- type: inventoryTemplate
+  id: BorgQuadHullMed
+  slots:
+  - name: head
+    slotTexture: head
+    slotFlags: HEAD
+    uiWindowPos: 1,0
+    strippingWindowPos: 0,0
+    displayName: Head
+    offset: 0.015625, -0.1875
+  - name: outerClothing
+    slotTexture: uniform
+    slotFlags: OUTERCLOTHING
+    stripTime: 6
+    uiWindowPos: 0,1
+    strippingWindowPos: 0,2
+    displayName: Suit
+    whitelist:
+      tags:
+      - BorgHullModMed
+      - BorgHullMod
+
+- type: inventoryTemplate
+  id: BorgQuadHullServ
+  slots:
+  - name: head
+    slotTexture: head
+    slotFlags: HEAD
+    uiWindowPos: 1,0
+    strippingWindowPos: 0,0
+    displayName: Head
+    offset: 0.015625, -0.1875
+  - name: outerClothing
+    slotTexture: uniform
+    slotFlags: OUTERCLOTHING
+    stripTime: 6
+    uiWindowPos: 0,1
+    strippingWindowPos: 0,2
+    displayName: Suit
+    whitelist:
+      tags:
+      - BorgHullModServ
+      - BorgHullMod
+
+- type: inventoryTemplate
+  id: BorgQuadHullJani
+  slots:
+  - name: head
+    slotTexture: head
+    slotFlags: HEAD
+    uiWindowPos: 1,0
+    strippingWindowPos: 0,0
+    displayName: Head
+    offset: 0.015625, -0.1875
+  - name: outerClothing
+    slotTexture: uniform
+    slotFlags: OUTERCLOTHING
+    stripTime: 6
+    uiWindowPos: 0,1
+    strippingWindowPos: 0,2
+    displayName: Suit
+    whitelist:
+      tags:
+      - BorgHullModJani
+      - BorgHullMod
+
+- type: inventoryTemplate
+  id: BorgQuadHullEngi
+  slots:
+  - name: head
+    slotTexture: head
+    slotFlags: HEAD
+    uiWindowPos: 1,0
+    strippingWindowPos: 0,0
+    displayName: Head
+    offset: 0.015625, -0.1875
+  - name: outerClothing
+    slotTexture: uniform
+    slotFlags: OUTERCLOTHING
+    stripTime: 6
+    uiWindowPos: 0,1
+    strippingWindowPos: 0,2
+    displayName: Suit
+    whitelist:
+    tags:
+    - BorgHullModEngi
+    - BorgHullMod
+
+- type: inventoryTemplate
+  id: BorgQuadHullLogi
+  slots:
+  - name: head
+    slotTexture: head
+    slotFlags: HEAD
+    uiWindowPos: 1,0
+    strippingWindowPos: 0,0
+    displayName: Head
+    offset: 0.015625, -0.1875
+  - name: outerClothing
+    slotTexture: uniform
+    slotFlags: OUTERCLOTHING
+    stripTime: 6
+    uiWindowPos: 0,1
+    strippingWindowPos: 0,2
+    displayName: Suit
+    whitelist:
+      tags:
+      - BorgHullModLogi
+      - BorgHullMod
+
+- type: inventoryTemplate
+  id: BorgQuadHullEpi
+  slots:
+  - name: head
+    slotTexture: head
+    slotFlags: HEAD
+    uiWindowPos: 1,0
+    strippingWindowPos: 0,0
+    displayName: Head
+    offset: 0.015625, -0.1875
+  - name: outerClothing
+    slotTexture: uniform
+    slotFlags: OUTERCLOTHING
+    stripTime: 6
+    uiWindowPos: 0,1
+    strippingWindowPos: 0,2
+    displayName: Suit
+    whitelist:
+      tags:
+      - BorgHullModEpi
+      - BorgHullMod

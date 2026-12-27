@@ -1,0 +1,85 @@
+﻿- type: entity
+  abstract: true
+  parent: Clothing
+  id: BaseBorgHullMod
+  components:
+  - type: EmitSoundOnPickup # Euphoria - Port over Goob's interaction sounds.
+    sound:
+      collection: GenericPickup
+      params:
+        volume: -9
+  - type: EmitSoundOnDrop
+    sound:
+      collection: GenericDrop
+      params:
+        volume: -9
+  - type: EmitSoundOnLand
+    sound:
+      collection: GenericDrop
+      params:
+        volume: -9
+  - type: Clothing
+    slots:
+    - outerClothing
+    equipSound: # Euphoria - Port over Goob's interaction sounds.
+      collection: GenericEquip
+  - type: Sprite
+    state: icon
+  - type: Tag
+    tags:
+    - BorgHullMod
+
+- type: entity
+  parent: BaseBorgHullMod
+  id: BorgHullSecAbFlak
+  name: Secborg hull plates (Ablative-Flak)
+  description: A set of hull plates designed to be fixed onto a Secborg's chassis, ablative flak
+  components:
+  - type: Sprite
+    scale: 0.25, 0.25
+    sprite: _Crescent14/Clothing/OuterClothing/Armor/BorgHulls/Sec_AbFlak.rsi
+  - type: Clothing
+    sprite: _Crescent14/Clothing/OuterClothing/Armor/BorgHulls/Sec_AbFlak.rsi
+  - type: Armor # Good against gunshots, decent against everything else. Balanced by reduced movement speed.
+    modifiers:
+      coefficients:
+        Blunt: 0.90
+        Slash: 0.80
+        Piercing: 0.50
+        Heat: 0.80
+  - type: ClothingSpeedModifier
+    walkModifier: 0.90
+    sprintModifier: 0.90
+  - type: ExplosionResistance
+    damageCoefficient: 0.70
+  - type: AllowSuitStorage
+
+- type: entity
+  parent: BaseBorgHullMod
+  id: BorgHullModFishnets
+  name: borg surface grip nets
+  description: A set of borg surface grip nets designed to be fixed onto a borg's chassis, allowing for better grip on surfaces. At least, that's what the manufacturer claims. In reality, they are just a set of fishnets that make borgs look more fashionable.
+  components:
+  - type: Sprite
+    scale: 0.25, 0.25
+    sprite: _Crescent14/Clothing/OuterClothing/Armor/BorgHulls/borgNets.rsi
+  - type: Clothing
+    sprite: _Crescent14/Clothing/OuterClothing/Armor/BorgHulls/borgNets.rsi
+    clothingVisuals:
+      outerClothing-borgQuadHullMedical:
+      - state: equipped-OUTERCLOTHING-BorgQuadHullMed
+      outerClothing-borgQuadHullSec:
+      - state: equipped-OUTERCLOTHING-BorgQuadHullSec
+      outerClothing-borgQuadHullGeneric:
+      - state: equipped-OUTERCLOTHING-BorgQuadHullGener
+      outerClothing-borgQuadHullJanitor:
+      - state: equipped-OUTERCLOTHING-BorgQuadHullJani
+      outerClothing-borgQuadHullService:
+      - state: equipped-OUTERCLOTHING-BorgQuadHullServ
+      outerClothing-borgQuadHullEngineer:
+      - state: equipped-OUTERCLOTHING-BorgQuadHullEng
+  - type: Tag
+    tags:
+    - BorgHullMod
+
+

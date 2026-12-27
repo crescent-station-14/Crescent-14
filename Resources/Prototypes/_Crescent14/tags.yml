@@ -1,2 +1,26 @@
 ﻿- type: Tag
   id: CartridgeBox
+
+- type: Tag
+  id: BorgHullMod
+
+- type: Tag
+  id: BorgHullModSec
+
+- type: Tag
+  id: BorgHullModMed
+
+- type: Tag
+  id: BorgHullModServ
+
+- type: Tag
+  id: BorgHullModJani
+
+- type: Tag
+  id: BorgHullModEngi
+
+- type: Tag
+  id: BorgHullModLogi
+
+- type: Tag
+  id: BorgHullModEpi
