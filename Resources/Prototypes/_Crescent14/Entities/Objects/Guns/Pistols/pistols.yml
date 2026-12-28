@@ -1,0 +1,41 @@
+﻿- type: entity
+  name: mk 62
+  parent: [BaseWeaponPistol, BaseSecurityContraband]
+  id: C14WeaponPistolMk62
+  description: Designed by Nanotrasen’s Small Arms Division, the Mk.62 is an electronically operated cyborg pistol for light security response. Feeds from .35 pistol magazines.
+  components:
+  - type: ItemSlots
+    slots:
+      gun_magazine:
+        name: Magazine
+        startingItem: MagazinePistol
+        insertSound: /Audio/Weapons/Guns/MagIn/pistol_magin.ogg
+        ejectSound: /Audio/Weapons/Guns/MagOut/pistol_magout.ogg
+        priority: 2
+        whitelist:
+          tags:
+          - MagazinePistol
+          - MagazinePistolHighCapacity
+        whitelistFailPopup: gun-magazine-whitelist-fail
+      gun_chamber:
+        name: Chamber
+        priority: 1
+        whitelist:
+          tags:
+          - CartridgePistol
+  - type: Sprite
+    scale: 0.5, 0.5
+    sprite: _Crescent14/Objects/Weapons/Guns/Pistols/mk62.rsi
+    layers:
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+    - state: mag-0
+      map: ["enum.GunVisualLayers.Mag"]
+  - type: Item
+    storedOffset: 0,-2
+  - type: Gun
+    fireRate: 5
+    availableModes:
+    - SemiAuto
+    soundGunshot:
+      path: /Audio/Weapons/Guns/Gunshots/mk58.ogg
