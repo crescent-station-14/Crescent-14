@@ -36,7 +36,7 @@
       shader: unshaded
       map: ["light","enum.BorgVisualLayers.LightStatus"]
       visible: false
-  inventoryTemplateId: borgShort
+  inventoryTemplateId: borgQuadModHull
   spriteBodyState: quadgen
   spriteHasMindState: quadgen_e
   spriteNoMindState: quadgen_e_r
@@ -91,7 +91,7 @@
       shader: unshaded
       map: ["light","enum.BorgVisualLayers.LightStatus"]
       visible: false
-  inventoryTemplateId: borgShort
+  inventoryTemplateId: BorgQuadHullEngi
   spriteBodyState: quadengi
   spriteHasMindState: quadengi_e
   spriteNoMindState: quadengi_e_r
@@ -162,7 +162,7 @@
       shader: unshaded
       map: ["light","enum.BorgVisualLayers.LightStatus"]
       visible: false
-  inventoryTemplateId: borgShort
+  inventoryTemplateId: BorgQuadHullSec # Crescent14 | borg armours
   spriteBodyState: quadsec
   spriteHasMindState: quadsec_e
   spriteNoMindState: quadsec_e_r
@@ -221,7 +221,7 @@
       shader: unshaded
       map: ["light","enum.BorgVisualLayers.LightStatus"]
       visible: false
-  inventoryTemplateId: borgShort
+  inventoryTemplateId: BorgQuadHullLogi
   spriteBodyState: quadsalv
   spriteHasMindState: quadsalv_e
   spriteNoMindState: quadsalv_e_r
@@ -295,7 +295,7 @@
       shader: unshaded
       map: ["light","enum.BorgVisualLayers.LightStatus"]
       visible: false
-  inventoryTemplateId: borgShort
+  inventoryTemplateId: BorgQuadHullMed # Crescent14 | borg armours
   spriteBodyState: quadmed
   spriteHasMindState: quadmed_e
   spriteNoMindState: quadmed_e_r
@@ -353,7 +353,7 @@
       shader: unshaded
       map: ["light","enum.BorgVisualLayers.LightStatus"]
       visible: false
-  inventoryTemplateId: borgShort
+  inventoryTemplateId: BorgQuadHullServ
   spriteBodyState: quadserv
   spriteHasMindState: quadserv_e
   spriteNoMindState: quadserv_e_r
@@ -411,7 +411,7 @@
       shader: unshaded
       map: ["light","enum.BorgVisualLayers.LightStatus"]
       visible: false
-  inventoryTemplateId: borgShort
+  inventoryTemplateId: BorgQuadHullJani
   spriteBodyState: quadjani
   spriteBodyMovementState: quadjani_m
   spriteHasMindState: quadjani_e
@@ -523,7 +523,7 @@
       shader: unshaded
       map: ["light","enum.BorgVisualLayers.LightStatus"]
       visible: false
-  inventoryTemplateId: borgShort
+  inventoryTemplateId: BorgQuadHullEpi
   spriteBodyState: quadres
   spriteHasMindState: quadres_e
   spriteNoMindState: quadres_e_r

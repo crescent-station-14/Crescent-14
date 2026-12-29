@@ -5,6 +5,8 @@
   components:
   - type: BorgSwitchableType
     selectedBorgType: quadgeneric
+  - type: Inventory
+    speciesId: borgQuadHullGeneric
 
 - type: entity
   id: QuadChassisSecurity
@@ -13,6 +15,8 @@
   components:
   - type: BorgSwitchableType
     selectedBorgType: quadsecurity
+  - type: Inventory
+    speciesId: borgQuadHullSec # Crescent14 | borg specific looks
 
 - type: entity
   id: QuadChassisMining
@@ -21,6 +25,8 @@
   components:
   - type: BorgSwitchableType
     selectedBorgType: quadmining
+  - type: Inventory
+    speciesId: borgQuadHullMining # Crescent14 | borg specific looks
 
 - type: entity
   id: QuadChassisMedical
@@ -29,6 +35,8 @@
   components:
   - type: BorgSwitchableType
     selectedBorgType: quadmedical
+  - type: Inventory
+    speciesId: borgQuadHullMedical # Crescent14 | borg specific looks
 
 - type: entity
   id: QuadChassisService
@@ -37,6 +45,8 @@
   components:
   - type: BorgSwitchableType
     selectedBorgType: quadservice
+  - type: Inventory
+    speciesId: borgQuadHullService # Crescent14 | borg specific looks
 
 - type: entity
   id: QuadChassisJanitor
@@ -45,6 +55,8 @@
   components:
   - type: BorgSwitchableType
     selectedBorgType: quadjanitor
+  - type: Inventory
+    speciesId: borgQuadHullJanitor # Crescent14 | borg specific looks
 
 - type: entity
   id: QuadChassisEngineer
@@ -53,6 +65,8 @@
   components:
   - type: BorgSwitchableType
     selectedBorgType: quadengineering
+  - type: Inventory
+    speciesId: borgQuadHullEngineer # Crescent14 | borg specific looks
 
 - type: entity
   id: BorgChassisResearch
@@ -69,6 +83,8 @@
   components:
   - type: BorgSwitchableType
     selectedBorgType: quadresearch
+  - type: Inventory
+    speciesId: borgQuadHullResearch # Crescent14 | borg specific looks
 
 # Admin Spawnable - Floofstation
 

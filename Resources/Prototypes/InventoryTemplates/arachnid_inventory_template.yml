@@ -111,6 +111,9 @@
       uiWindowPos: 1,1
       strippingWindowPos: 1,2
       displayName: Suit
+      blacklist:
+        tags:
+        - BorgHullMod
     - name: pocket1
       slotTexture: pocket
       fullTextureName: template_small
