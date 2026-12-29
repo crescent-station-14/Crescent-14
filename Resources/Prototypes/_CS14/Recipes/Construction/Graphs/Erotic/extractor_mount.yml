@@ -1,0 +1,75 @@
+- type: constructionGraph
+  id: Lewd
+  start: start
+  graph:
+  - node: start
+
+  # Blue breeding mount
+  - node: mountblue
+    entity: BreedingMountBlue
+    edges:
+    - to: start
+      completed:
+      - !type:SpawnPrototype
+        prototype: PartRodMetal1
+        amount: 1
+      - !type:DeleteEntity
+      steps:
+      - tool: Screwing
+        doAfter: 0.5
+
+  # Purple breeding mount
+  - node: mountpurple
+    entity: BreedingMountPurple
+    edges:
+    - to: start
+      completed:
+      - !type:SpawnPrototype
+        prototype: PartRodMetal1
+        amount: 1
+      - !type:DeleteEntity
+      steps:
+      - tool: Screwing
+        doAfter: 0.5
+
+  # Red breeding mount
+  - node: mountred
+    entity: BreedingMountRed
+    edges:
+    - to: start
+      completed:
+      - !type:SpawnPrototype
+        prototype: PartRodMetal1
+        amount: 1
+      - !type:DeleteEntity
+      steps:
+      - tool: Screwing
+        doAfter: 0.5
+
+  # Teal breeding mount
+  - node: mountteal
+    entity: BreedingMountTeal
+    edges:
+    - to: start
+      completed:
+      - !type:SpawnPrototype
+        prototype: PartRodMetal1
+        amount: 1
+      - !type:DeleteEntity
+      steps:
+      - tool: Screwing
+        doAfter: 0.5
+
+  # Yellow breeding mount
+  - node: mountyellow
+    entity: BreedingMountYellow
+    edges:
+    - to: start
+      completed:
+      - !type:SpawnPrototype
+        prototype: PartRodMetal1
+        amount: 1
+      - !type:DeleteEntity
+      steps:
+      - tool: Screwing
+        doAfter: 0.5

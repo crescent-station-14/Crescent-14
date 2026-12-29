@@ -75,6 +75,8 @@
     solution: semenstorage
   - type: StaticPrice
     price: 100
+  - type: Construction # CS14 -- Breeding mount construction
+    graph: Lewd
 
 # Colour variants
 - type: entity
@@ -85,6 +87,8 @@
   - type: Sprite
     sprite: _Floof/Structures/Lewd/breedingmount.rsi
     state: blue-breedingmount
+  - type: Construction # CS14 -- Breeding mount construction
+    node: mountblue
 
 - type: entity
   name: purple breeding mount
@@ -94,6 +98,8 @@
   - type: Sprite
     sprite: _Floof/Structures/Lewd/breedingmount.rsi
     state: purple-breedingmount
+  - type: Construction # CS14 -- Breeding mount construction
+    node: mountpurple
 
 - type: entity
   name: red breeding mount
@@ -103,6 +109,8 @@
   - type: Sprite
     sprite: _Floof/Structures/Lewd/breedingmount.rsi
     state: red-breedingmount
+  - type: Construction # CS14 -- Breeding mount construction
+    node: mountred
 
 - type: entity
   name: teal breeding mount
@@ -112,6 +120,8 @@
   - type: Sprite
     sprite: _Floof/Structures/Lewd/breedingmount.rsi
     state: teal-breedingmount
+  - type: Construction # CS14 -- Breeding mount construction
+    node: mountteal
 
 - type: entity
   name: yellow breeding mount
@@ -121,6 +131,8 @@
   - type: Sprite
     sprite: _Floof/Structures/Lewd/breedingmount.rsi
     state: yellow-breedingmount
+  - type: Construction # CS14 -- Breeding mount construction
+    node: mountyellow
 
 # Flatpacks
 - type: entity
@@ -226,7 +238,7 @@
   parent: WrappedParcel
   id: BreedingMountVendBox
   name: breeding mount blind box
-  description: A discreetly wrapped package with the text "BREEDING MOUNT QTY 1" printed in large lettering.
+  description: A discreetly wrapped package. # CS-14: Subtle packaging
   components:
   - type: EntityTableContainerFill
     containers:
